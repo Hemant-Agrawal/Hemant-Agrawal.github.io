@@ -19,7 +19,7 @@ export function AgentCollab() {
         {lanes.map((lane, l) => (
           <div key={lane} className="grid items-center gap-x-5 gap-y-1 sm:grid-cols-[10.5rem_1fr]">
             <span className={`text-[0.9rem] transition-colors ${now.lane === l ? "text-text" : "text-muted"}`}>{lane}</span>
-            <div className="relative h-7 rounded-lg bg-white/[0.03] sm:h-11">
+            <div className="relative h-7 rounded-lg bg-text/[0.03] sm:h-11">
               {steps.map((s, k) => s.lane === l && (
                 <button
                   key={s.label}
@@ -28,8 +28,8 @@ export function AgentCollab() {
                   onClick={() => setI(k)}
                   style={{ left: `${(s.from / columns) * 100}%`, width: `calc(${((s.to - s.from) / columns) * 100}% - 4px)` }}
                   className={`absolute inset-y-0 truncate rounded-lg border px-2.5 text-left text-[0.84rem] font-medium transition-colors duration-300 ${
-                    k === i ? "border-cyan bg-cyan/20 text-text shadow-[0_0_26px_-6px_var(--color-cyan)]"
-                    : k < i ? "border-blue/50 bg-blue/20 text-[#c3d6ff]"
+                    k === i ? "border-accent bg-accent/20 text-text shadow-[0_0_26px_-6px_var(--color-accent)]"
+                    : k < i ? "border-sapphire/50 bg-sapphire/20 text-text"
                     : "border-dashed border-muted/40 text-muted"
                   }`}
                 >
@@ -51,7 +51,7 @@ export function AgentCollab() {
           style={{ "--fill": `${(i / (steps.length - 1)) * 100}%` } as CSSProperties}
         />
         <p aria-live="polite" className="mt-3 min-h-[5rem] max-w-[60ch] text-lg sm:min-h-[3.6rem]">
-          <span className="font-semibold">{now.label}.</span> <span className="text-[#c3c8d3]">{now.note}</span>
+          <span className="font-semibold">{now.label}.</span> <span className="text-soft">{now.note}</span>
         </p>
       </div>
     </div>

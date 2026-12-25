@@ -4,8 +4,9 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, Float, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
-import { BLUE, CYAN, Dust, Glow, Studio, VIOLET, pointer, seeded } from "./parts";
+import { BLUE, CYAN, Dust, Glow, HOT, Studio, VIOLET, applyLook, look, pointer, seeded } from "./parts";
 import { LOGOS, type Logo } from "@/lib/logos";
+import { useTheme } from "@/lib/theme";
 import type { SceneProps } from "./SceneMount";
 
 const RADIUS = 2;
@@ -29,12 +30,12 @@ const pointVertex = `
     gl_Position = projectionMatrix * mv;
   }`;
 const pointFragment = `
-  uniform vec3 uA; uniform vec3 uB; varying float vA; varying float vS;
+  uniform vec3 uA; uniform vec3 uB; uniform vec3 uHot; varying float vA; varying float vS;
   void main(){
     float d = length(gl_PointCoord - 0.5) * 2.0;
     float core = smoothstep(0.42, 0.2, d); float halo = pow(max(0.0, 1.0 - d), 2.0) * 0.55;
     vec3 c = mix(uA, uB, step(0.62, vS));
-    gl_FragColor = vec4(mix(c, vec3(1.0), core * 0.75), (core + halo) * vA);
+    gl_FragColor = vec4(mix(c, uHot, core * 0.75), (core + halo) * vA);
   }`;
 const linkVertex = `
   attribute float aT; attribute float aSeed; varying float vT; varying float vS; varying float vA;
@@ -62,8 +63,8 @@ const streamVertex = `
     gl_Position = projectionMatrix * mv;
   }`;
 const streamFragment = `
-  varying float vA; varying vec3 vC;
-  void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(mix(vC, vec3(1.0), 0.35), pow(max(0.0, 1.0 - d), 1.6) * vA); }`;
+  uniform vec3 uHot; varying float vA; varying vec3 vC;
+  void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(mix(vC, uHot, 0.35), pow(max(0.0, 1.0 - d), 1.6) * vA); }`;
 const shellVertex = `
   varying vec3 vN; varying vec3 vV;
   void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
@@ -71,11 +72,11 @@ const shellFragment = `
   uniform vec3 uA; uniform vec3 uB; varying vec3 vN; varying vec3 vV;
   void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 3.2); gl_FragColor = vec4(mix(uA, uB, vN.y * 0.5 + 0.5), f * 0.42); }`;
 
-const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } as const;
+const additive = () => ({ transparent: true, depthWrite: false, blending: look.blending });
 
 function useClockUniforms(extra: Record<string, { value: unknown }> = {}) {
   // Uniform objects must keep their identity for the lifetime of the material.
-  const [uniforms] = useState(() => ({ uTime: { value: 0 }, uDpr: { value: 1 }, uA: { value: BLUE }, uB: { value: CYAN }, ...extra }));
+  const [uniforms] = useState(() => ({ uTime: { value: 0 }, uDpr: { value: 1 }, uA: { value: BLUE }, uB: { value: CYAN }, uHot: { value: HOT }, ...extra }));
   useFrame((s) => {
     uniforms.uTime.value = s.clock.elapsedTime;
     uniforms.uDpr.value = s.viewport.dpr;
@@ -124,14 +125,14 @@ function Network({ count }: { count: number }) {
   return (
     <>
       <points geometry={nodes}>
-        <shaderMaterial args={[{ uniforms, vertexShader: pointVertex, fragmentShader: pointFragment }]} {...additive} />
+        <shaderMaterial args={[{ uniforms, vertexShader: pointVertex, fragmentShader: pointFragment }]} {...additive()} />
       </points>
       <lineSegments geometry={links}>
-        <shaderMaterial args={[{ uniforms, vertexShader: linkVertex, fragmentShader: linkFragment }]} {...additive} />
+        <shaderMaterial args={[{ uniforms, vertexShader: linkVertex, fragmentShader: linkFragment }]} {...additive()} />
       </lineSegments>
       <mesh scale={RADIUS * 1.03}>
         <sphereGeometry args={[1, 48, 32]} />
-        <shaderMaterial args={[{ uniforms, vertexShader: shellVertex, fragmentShader: shellFragment }]} {...additive} />
+        <shaderMaterial args={[{ uniforms, vertexShader: shellVertex, fragmentShader: shellFragment }]} {...additive()} />
       </mesh>
     </>
   );
@@ -180,13 +181,20 @@ function Streams({ perAgent }: { perAgent: number }) {
   return (
     <>
       <points geometry={points} frustumCulled={false}>
-        <shaderMaterial args={[{ uniforms, vertexShader: streamVertex, fragmentShader: streamFragment }]} {...additive} />
+        <shaderMaterial args={[{ uniforms, vertexShader: streamVertex, fragmentShader: streamFragment }]} {...additive()} />
       </points>
       <lineSegments geometry={curves}>
-        <lineBasicMaterial color="#5f8fff" opacity={0.2} {...additive} />
+        <lineBasicMaterial color={BLUE} opacity={look.light ? 0.3 : 0.24} {...additive()} />
       </lineSegments>
     </>
   );
+}
+
+/** Pale marks turn dark on a light page, the rest deepen a little. */
+function markColor(color: string) {
+  if (!look.light) return color;
+  if (color === "#f5f7fa") return "#12141b";
+  return `#${new THREE.Color(color).multiplyScalar(0.5).getHexString()}`;
 }
 
 /** A glass bubble with one technology mark inside. */
@@ -198,15 +206,17 @@ function drawBubble(logo: Logo) {
   const r = size / 2;
   g.beginPath(); g.arc(r, r, r - 5, 0, Math.PI * 2);
   const glass = g.createRadialGradient(r * 0.7, r * 0.55, 8, r, r, r);
-  glass.addColorStop(0, "#26304a"); glass.addColorStop(0.7, "#10141f"); glass.addColorStop(1, "#1c2a4d");
+  const stops = look.light ? ["#ffffff", "#f7f8fd", "#dfe5f7"] : ["#2a2f3f", "#13151b", "#262c40"];
+  stops.forEach((s, i) => glass.addColorStop([0, 0.7, 1][i], s));
+  const ink = markColor(logo.color);
   g.fillStyle = glass; g.fill();
-  g.strokeStyle = logo.color; g.lineWidth = 4; g.stroke();
+  g.strokeStyle = ink; g.lineWidth = 4; g.stroke();
   g.beginPath(); g.arc(r, r, r - 20, Math.PI * 1.12, Math.PI * 1.58);
   g.strokeStyle = "rgba(255,255,255,0.4)"; g.lineWidth = 6; g.lineCap = "round"; g.stroke();
   const mark = size * 0.46;
   g.translate(r - mark / 2, r - mark / 2);
   g.scale(mark / 24, mark / 24);
-  g.fillStyle = logo.color;
+  g.fillStyle = ink;
   g.fill(new Path2D(logo.d), "evenodd");
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -216,10 +226,10 @@ function drawBubble(logo: Logo) {
 
 function LogoBubble({ logo, position }: { logo: Logo; position: THREE.Vector3 }) {
   const map = useMemo(() => drawBubble(logo), [logo]);
-  const color = useMemo(() => new THREE.Color(logo.color), [logo]);
+  const color = useMemo(() => new THREE.Color(markColor(logo.color)), [logo]);
   return (
     <group position={position}>
-      <Glow size={1.9} inner={color} outer={color} strength={0.38} />
+      <Glow size={1.9} inner={color} outer={color} strength={look.light ? 0.2 : 0.34} />
       <Billboard>
         <mesh renderOrder={3}>
           <planeGeometry args={[0.92, 0.92]} />
@@ -270,10 +280,10 @@ function Structures({ count }: { count: number }) {
     <>
       <instancedMesh ref={mesh} args={[undefined, undefined, count]} frustumCulled={false}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#b9c8ff" metalness={0.8} roughness={0.3} emissive="#3f63d6" emissiveIntensity={0.7} flatShading />
+        <meshStandardMaterial color={look.light ? "#d9b271" : "#e6cfa6"} metalness={0.85} roughness={0.28} emissive={look.light ? "#5b3d10" : "#6b4d22"} emissiveIntensity={0.45} flatShading />
       </instancedMesh>
       <lineSegments geometry={lines}>
-        <lineBasicMaterial color="#895cff" opacity={0.28} {...additive} />
+        <lineBasicMaterial color={VIOLET} opacity={look.light ? 0.5 : 0.28} {...additive()} />
       </lineSegments>
     </>
   );
@@ -287,28 +297,29 @@ function drawPanel(kind: PanelKind) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const g = c.getContext("2d")!;
+  const accent = look.light ? "#2a49d6" : "#93abff", gold = look.light ? "#c08a35" : "#e3c08d", faint = look.light ? "rgba(18,20,27,0.28)" : "rgba(243,242,238,0.42)";
   g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 30);
   const bg = g.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "rgba(57,123,255,0.30)"); bg.addColorStop(1, "rgba(137,92,255,0.10)");
+  bg.addColorStop(0, look.light ? "rgba(255,255,255,0.95)" : "rgba(86,117,245,0.28)"); bg.addColorStop(1, look.light ? "rgba(226,232,250,0.9)" : "rgba(227,192,141,0.10)");
   g.fillStyle = bg; g.fill();
-  g.strokeStyle = "rgba(150,205,255,0.75)"; g.lineWidth = 2.5; g.stroke();
-  g.fillStyle = "rgba(0,217,255,0.95)"; g.beginPath(); g.arc(42, 44, 7, 0, 7); g.fill();
-  g.fillStyle = "rgba(245,247,250,0.45)"; g.fillRect(62, 39, 120, 9);
+  g.strokeStyle = look.light ? "rgba(42,73,214,0.35)" : "rgba(180,195,255,0.6)"; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = accent; g.beginPath(); g.arc(42, 44, 7, 0, 7); g.fill();
+  g.fillStyle = faint; g.fillRect(62, 39, 120, 9);
   if (kind === "chart") {
     const v = [0.35, 0.5, 0.42, 0.66, 0.58, 0.8, 0.74, 0.95];
-    v.forEach((y, i) => { g.fillStyle = `rgba(57,123,255,${0.35 + y * 0.5})`; g.fillRect(44 + i * 54, 280 - y * 180, 32, y * 180); });
-    g.strokeStyle = "#00d9ff"; g.lineWidth = 4; g.beginPath();
+    v.forEach((y, i) => { g.fillStyle = `rgba(${look.light ? "61,98,240" : "110,138,250"},${0.35 + y * 0.5})`; g.fillRect(44 + i * 54, 280 - y * 180, 32, y * 180); });
+    g.strokeStyle = gold; g.lineWidth = 4; g.beginPath();
     v.forEach((y, i) => g.lineTo(60 + i * 54, 262 - y * 180)); g.stroke();
   } else if (kind === "code") {
     [[0, 150], [1, 230], [1, 180], [2, 250], [2, 130], [1, 90], [0, 60]].forEach(([ind, len], i) => {
-      g.fillStyle = ["rgba(0,217,255,.8)", "rgba(245,247,250,.55)", "rgba(137,92,255,.95)"][i % 3];
+      g.fillStyle = [accent, faint, gold][i % 3];
       g.fillRect(44 + ind * 34, 84 + i * 30, len, 10);
     });
   } else {
     const n = [[80, 180], [210, 110], [210, 250], [340, 180], [450, 110], [450, 250]];
-    g.strokeStyle = "rgba(150,190,255,.7)"; g.lineWidth = 3;
+    g.strokeStyle = faint; g.lineWidth = 3;
     [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5]].forEach(([a, b]) => { g.beginPath(); g.moveTo(n[a][0], n[a][1]); g.lineTo(n[b][0], n[b][1]); g.stroke(); });
-    n.forEach(([x, y], i) => { g.fillStyle = i === 3 ? "#00d9ff" : "#895cff"; g.beginPath(); g.arc(x, y, i === 3 ? 22 : 14, 0, 7); g.fill(); });
+    n.forEach(([x, y], i) => { g.fillStyle = i === 3 ? accent : gold; g.beginPath(); g.arc(x, y, i === 3 ? 22 : 14, 0, 7); g.fill(); });
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -354,12 +365,12 @@ function System({ compact, still }: { compact: boolean; still: boolean }) {
   return (
     <group position={[x, 0, 0]}>
       <group ref={rig} scale={base}>
-        <pointLight ref={light} position={[2, 2, 3.4]} color="#00d9ff" intensity={16} distance={9} />
+        <pointLight ref={light} position={[2, 2, 3.4]} color="#b9c8ff" intensity={16} distance={9} />
         <Glow size={7.6} inner={BLUE} outer={VIOLET} strength={0.36} />
-        <Glow size={2.7} inner={new THREE.Color("#ffffff")} outer={CYAN} strength={0.75} />
+        <Glow size={2.7} inner={look.light ? BLUE : HOT} outer={CYAN} strength={look.light ? 0.5 : 0.7} />
         <mesh ref={core}>
           <icosahedronGeometry args={[0.72, 1]} />
-          <meshPhysicalMaterial color="#8fb0ff" metalness={0.95} roughness={0.12} emissive="#16357f" emissiveIntensity={0.7} iridescence={1} iridescenceIOR={1.6} flatShading />
+          <meshPhysicalMaterial color="#9db2ff" metalness={0.95} roughness={0.12} emissive={look.light ? "#2a49d6" : "#1d2f7a"} emissiveIntensity={0.7} iridescence={1} iridescenceIOR={1.6} flatShading />
         </mesh>
         <group ref={spin}>
           <Network count={compact ? 70 : 120} />
@@ -377,8 +388,11 @@ function System({ compact, still }: { compact: boolean; still: boolean }) {
 
 export default function HeroCore({ active, still, compact, onReady }: SceneProps) {
   const [dpr, setDpr] = useState(compact ? 1.5 : 1.75);
+  const { light } = useTheme();
+  applyLook(light);
   return (
     <Canvas
+      key={light ? "light" : "dark"}
       dpr={[1, dpr]}
       camera={{ position: [0, 0, 11], fov: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

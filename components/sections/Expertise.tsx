@@ -4,12 +4,12 @@ import { SectionHeading } from "@/components/motion/SectionHeading";
 import { Tilt } from "@/components/motion/Tilt";
 
 const ICONS = { fullstack: Layers, llm: BrainCircuit, agents: Network, automation: Workflow, backend: ServerCog, frontend: MonitorSmartphone };
-const TONE = { fullstack: "text-blue", llm: "text-cyan", agents: "text-violet", automation: "text-cyan", backend: "text-blue", frontend: "text-violet" };
+const TONE = { fullstack: "text-sapphire", llm: "text-accent", agents: "text-gold", automation: "text-accent", backend: "text-sapphire", frontend: "text-gold" };
 
 export function Expertise() {
   return (
     <section id="expertise" className="section-y relative">
-      <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: "radial-gradient(50% 45% at 20% 40%, rgb(137 92 255 / 0.12), transparent 70%), radial-gradient(45% 40% at 85% 65%, rgb(57 123 255 / 0.13), transparent 70%)" }} />
+      <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: "radial-gradient(50% 45% at 20% 40%, color-mix(in srgb,var(--color-warm) 12%,transparent), transparent 70%), radial-gradient(45% 40% at 85% 65%, color-mix(in srgb,var(--color-sapphire) 13%,transparent), transparent 70%)" }} />
       <div className="wrap">
         <SectionHeading title="My Engineering Ecosystem">
           <p>Tools I have used in a job, a project or my own infrastructure, plus what I have learned recently.</p>

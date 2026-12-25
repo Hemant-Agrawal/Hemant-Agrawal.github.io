@@ -19,7 +19,7 @@ export function Automation() {
                     <h3 className="mt-1.5 text-[clamp(1.5rem,2.5vw,2rem)]">{w.title}</h3>
                   </div>
                   <div>
-                    <p className="max-w-[64ch] text-[#c3c8d3]">{w.body}</p>
+                    <p className="max-w-[64ch] text-soft">{w.body}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">{w.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
                   </div>
                 </div>
@@ -32,7 +32,7 @@ export function Automation() {
                           <span className="wire hidden h-0.5 min-w-6 flex-1 lg:block" style={{ "--d": `${i * 0.4}s` } as React.CSSProperties} />
                         </span>
                       )}
-                      <span className={`rounded-xl border bg-surface px-5 py-3.5 font-semibold leading-snug lg:text-center ${n === "Human Approval" ? "border-violet/70 bg-violet/10" : i === 0 || i === w.nodes.length - 1 ? "border-cyan/45" : "border-line"}`}>{n}</span>
+                      <span className={`rounded-xl border bg-surface px-5 py-3.5 font-semibold leading-snug lg:text-center ${n === "Human Approval" ? "border-gold/70 bg-gold/10" : i === 0 || i === w.nodes.length - 1 ? "border-accent/45" : "border-line"}`}>{n}</span>
                     </li>
                   ))}
                 </ol>

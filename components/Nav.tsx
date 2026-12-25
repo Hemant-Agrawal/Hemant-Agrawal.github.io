@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Bot, Briefcase, FileText, Layers, LayoutGrid, Mail, Menu, Rocket, Server, X } from "lucide-react";
+import { Briefcase, FileText, LayoutGrid, Mail, Menu, Route, Sparkles, X, type LucideIcon } from "lucide-react";
 import { PROFILE } from "@/lib/content";
 import { TABS } from "@/lib/tabs";
 import { withBase } from "@/lib/withBase";
+import { ContactButton } from "@/components/contact/ContactDialog";
+import { ThemeButton, ThemeChoices } from "@/components/ThemeToggle";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 
-const ICONS: Record<string, typeof Bot> = {
-  fde: Rocket, work: LayoutGrid, expertise: Layers, "agent-lab": Bot, homelab: Server, journey: Briefcase, contact: Mail,
-};
+const ICONS: Record<string, LucideIcon> = { work: LayoutGrid, services: Sparkles, fde: Route, journey: Briefcase, contact: Mail };
 
 const LINKS = [
   { label: "Resume", href: withBase(PROFILE.resume), icon: FileText },
@@ -36,7 +36,7 @@ export function Nav() {
     return () => io.disconnect();
   }, [pathname]);
 
-  const active = pathname === "/" ? TABS.findIndex((t) => t.id === section) : TABS.findIndex((t) => t.page && pathname.startsWith(t.page));
+  const active = pathname === "/" ? TABS.findIndex((t) => t.id === section) : TABS.findIndex((t) => t.pages?.some((p) => pathname.startsWith(p)));
   const current = (i: number) => (i !== active ? undefined : pathname === "/" ? "location" : "true");
 
   return (
@@ -52,7 +52,7 @@ export function Nav() {
             const Icon = ICONS[t.id];
             return (
               <li key={t.id}>
-                <Link href={`/#${t.id}`} aria-label={t.label} aria-current={current(i)} className="rail-item">
+                <Link href={`/#${t.id}`} aria-label={t.id === "home" ? "HA, Home" : t.label} aria-current={current(i)} className="rail-item">
                   {Icon ? <Icon aria-hidden="true" strokeWidth={1.7} className="size-5" /> : <span aria-hidden="true" className="font-display text-[0.95rem] font-semibold">HA</span>}
                   <span aria-hidden="true" className="rail-tip">{t.label}</span>
                 </Link>
@@ -69,15 +69,19 @@ export function Nav() {
               </a>
             </li>
           ))}
+          <li><ThemeButton /></li>
         </ul>
       </nav>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/75 backdrop-blur-xl lg:hidden">
-        <div className="wrap flex h-16 items-center justify-between gap-6">
+        <div className="wrap flex h-16 items-center justify-between gap-3">
           <Link href="/#home" className="font-display text-[1.05rem] font-semibold tracking-tight">Hemant Agrawal</Link>
-          <button type="button" aria-label="Open menu" onClick={() => dialog.current?.showModal()} className="-mr-2 grid size-11 place-items-center">
-            <Menu className="size-6" />
-          </button>
+          <div className="flex items-center gap-2">
+            <ContactButton className="min-h-11 rounded-full bg-text px-4 text-[0.9rem] font-semibold text-ink">Get in touch</ContactButton>
+            <button type="button" aria-label="Open menu" onClick={() => dialog.current?.showModal()} className="-mr-2 grid size-11 place-items-center">
+              <Menu className="size-6" />
+            </button>
+          </div>
         </div>
         <dialog ref={dialog} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none bg-ink text-text backdrop:bg-ink">
           <div className="wrap flex h-16 items-center justify-end">
@@ -87,12 +91,13 @@ export function Nav() {
             {TABS.map((t, i) => {
               const Icon = ICONS[t.id];
               return (
-                <Link key={t.id} href={`/#${t.id}`} aria-current={current(i)} onClick={() => dialog.current?.close()} className="flex items-center gap-4 border-b border-line py-3 font-display text-[1.45rem] font-semibold tracking-tight aria-[current]:text-cyan">
+                <Link key={t.id} href={`/#${t.id}`} aria-current={current(i)} onClick={() => dialog.current?.close()} className="flex items-center gap-4 border-b border-line py-3 font-display text-[1.45rem] font-semibold tracking-tight aria-[current]:text-accent">
                   {Icon ? <Icon aria-hidden="true" strokeWidth={1.7} className="size-6" /> : <span aria-hidden="true" className="w-6 text-center text-base">HA</span>}{t.label}
                 </Link>
               );
             })}
             <a href={withBase(PROFILE.resume)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7 self-start">View resume</a>
+            <div className="mt-6"><ThemeChoices /></div>
           </nav>
         </dialog>
       </header>

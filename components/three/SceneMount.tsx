@@ -35,20 +35,26 @@ export function SceneMount({ scene, className = "" }: { scene: keyof typeof SCEN
   useEffect(() => {
     if (!near || mounted || !hasWebGL()) return;
     const start = () => setMounted(true);
+    // On phones the scene is below the text, so it can wait for the first touch or scroll.
+    if (compact) {
+      const events = ["pointerdown", "touchstart", "scroll", "keydown"] as const;
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+      return () => events.forEach((e) => window.removeEventListener(e, start));
+    }
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(start, { timeout: 1200 });
       return () => window.cancelIdleCallback(id);
     }
     const id = setTimeout(start, 200);
     return () => clearTimeout(id);
-  }, [near, mounted]);
+  }, [near, mounted, compact]);
 
   const Scene = SCENES[scene];
   return (
     <div ref={ref} aria-hidden="true" className={className}>
       <div
         className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"} ${scene === "hero" ? "lg:left-[45%]" : ""}`}
-        style={{ background: "radial-gradient(circle at 50% 50%, rgb(57 123 255 / 0.35), rgb(137 92 255 / 0.12) 35%, transparent 62%)" }}
+        style={{ background: "radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--color-sapphire) 35%,transparent), color-mix(in srgb,var(--color-warm) 12%,transparent) 35%, transparent 62%)" }}
       />
       {mounted && (
         <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>

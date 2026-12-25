@@ -22,7 +22,7 @@ export async function triage(message: Message) {
 }`;
 
 const TOKEN = /(\/\/.*$)|("[^"]*")|\b(export|async|function|const|await|if|return)\b|\b(\d+)\b|(\w+)(?=\()/gm;
-const TONES = ["text-muted", "text-[#7ee3b8]", "text-[#a98bff]", "text-[#ffb86b]", "text-cyan"];
+const TONES = ["text-muted", "text-code-string", "text-gold", "text-code-number", "text-accent"];
 
 function highlight(src: string) {
   const out: React.ReactNode[] = [];

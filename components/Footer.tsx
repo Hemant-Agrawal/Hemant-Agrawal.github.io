@@ -13,7 +13,8 @@ export function Footer() {
           <a className="hover:text-text" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a className="hover:text-text" href={withBase(PROFILE.resume)} target="_blank" rel="noopener noreferrer">Resume</a>
           <a className="hover:text-text" href={withBase("/llms.txt")} target="_blank" rel="noopener noreferrer">For AI assistants</a>
-          <Link className="hover:text-text" href="/#contact">Contact</Link>
+          <Link className="hover:text-text" href="/ai-lab">Agent lab</Link>
+          <Link className="hover:text-text" href="/homelab">Homelab</Link>
         </nav>
       </div>
     </footer>
