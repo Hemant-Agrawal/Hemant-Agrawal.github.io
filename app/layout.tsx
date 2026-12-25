@@ -4,6 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { ChatAvatar } from "@/components/ChatAvatar";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { SectionTransitions } from "@/components/motion/SectionTransitions";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { KNACKLABS, PROFILE, RECOGNITION, SITE_URL } from "@/lib/content";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sora.variable} ${manrope.variable} ${jetbrains.variable}`}>
       <body>
         <SmoothScroll />
+        <SectionTransitions />
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
