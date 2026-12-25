@@ -320,6 +320,7 @@ export function ChatAvatar() {
         role="dialog"
         aria-label="Chat with Hemant's portfolio assistant"
         aria-hidden={!open}
+        inert={!open}
       >
         <div className="ha-bot-head">
           <div className="av" aria-hidden="true">
@@ -378,6 +379,7 @@ export function ChatAvatar() {
 
         <div
           className="ha-bot-log"
+          data-lenis-prevent
           ref={logRef}
           aria-live="polite"
           onClick={onBubbleClick}

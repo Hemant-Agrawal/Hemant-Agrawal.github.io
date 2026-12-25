@@ -2,6 +2,7 @@
 
 import { useRef, useState, FormEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { PROFILE } from "@/lib/content";
 
 const ROLE_LABELS: Record<string, string> = {
   developer: "Fellow Developer",
@@ -32,7 +33,7 @@ export function ContactForm() {
     const subject = (fd.get("subject") || "").toString().trim();
     const message = (fd.get("message") || "").toString().trim();
 
-    if (!name || !email || !subject || !message) {
+    if (!form.checkValidity() || !name || !subject || !message) {
       form.reportValidity();
       return;
     }
@@ -68,76 +69,59 @@ export function ContactForm() {
   };
 
   return (
-    <form className="form-card" ref={formRef} onSubmit={onSubmit} noValidate>
-      <div className="field">
-        <label>I&apos;m reaching out as a<span className="req">*</span></label>
-        <div className="role-picker" role="radiogroup" aria-label="Sender type">
-          <label className="role-opt">
-            <input type="radio" name="kind" value="developer" required defaultChecked />
-            <span className="box"><span className="glyph">{"</>"}</span><span className="role-lab">Fellow Developer</span></span>
-          </label>
-          <label className="role-opt">
-            <input type="radio" name="kind" value="project-owner" />
-            <span className="box"><span className="glyph">▣</span><span className="role-lab">Project Owner</span></span>
-          </label>
-          <label className="role-opt">
-            <input type="radio" name="kind" value="recruiter" />
-            <span className="box"><span className="glyph">★</span><span className="role-lab">Recruiter / Hiring</span></span>
-          </label>
-          <label className="role-opt">
-            <input type="radio" name="kind" value="other" />
-            <span className="box"><span className="glyph">?</span><span className="role-lab">Something Else</span></span>
-          </label>
+    <form id="message-form" className="glass scroll-mt-24 rounded-panel p-5 sm:p-8" ref={formRef} onSubmit={onSubmit} noValidate>
+      <fieldset className="field">
+        <legend>I&apos;m reaching out as a</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {Object.entries(ROLE_LABELS).map(([value, label], i) => (
+            <label key={value} className="!mb-0 flex min-h-12 items-center gap-3 rounded-xl border border-line px-4 !font-medium transition-colors has-checked:border-cyan has-checked:bg-cyan/10 has-focus-visible:outline-2 has-focus-visible:outline-cyan">
+              <input type="radio" name="kind" value={value} defaultChecked={i === 0} className="size-4 accent-cyan" />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="field">
+          <label htmlFor="name">Your name</label>
+          <input type="text" id="name" name="name" required autoComplete="name" />
+        </div>
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input type="email" id="email" name="email" required autoComplete="email" />
+        </div>
+        <div className="field">
+          <label htmlFor="company">Company (optional)</label>
+          <input type="text" id="company" name="company" autoComplete="organization" />
+        </div>
+        <div className="field">
+          <label htmlFor="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required />
+        </div>
+        <div className="field sm:col-span-2">
+          <label htmlFor="message">Message</label>
+          <textarea id="message" name="message" required rows={6} placeholder="What are you working on, and where could I help?" />
         </div>
       </div>
 
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor="name">Your name<span className="req">*</span></label>
-          <input type="text" id="name" name="name" required placeholder="Jane Doe" autoComplete="name" />
-        </div>
-        <div className="field">
-          <label htmlFor="email">Email<span className="req">*</span></label>
-          <input type="email" id="email" name="email" required placeholder="jane@company.com" autoComplete="email" />
-        </div>
-      </div>
-
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor="company">Company / Org</label>
-          <input type="text" id="company" name="company" placeholder="Acme Inc." autoComplete="organization" />
-        </div>
-        <div className="field">
-          <label htmlFor="subject">Subject<span className="req">*</span></label>
-          <input type="text" id="subject" name="subject" required placeholder="React + AI side project — collab?" />
-        </div>
-      </div>
-
-      <div className="field">
-        <label htmlFor="message">Message<span className="req">*</span></label>
-        <textarea id="message" name="message" required placeholder="A few lines on what you're working on, the ask, and any links or context. The more specific, the faster I can help." />
-      </div>
-
-      <div className="form-actions">
-        <span className="form-hint">{`// sent straight to my inbox — no email client needed`}</span>
-        <button type="submit" className="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}{" "}
-          <span className="arrow">{status === "sending" ? "…" : "→"}</span>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <button type="submit" className="btn btn-primary disabled:cursor-wait disabled:opacity-60" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send message"}
         </button>
+        <p className="text-[0.92rem] text-muted">I usually reply within 48 hours.</p>
       </div>
 
-      <div className={`form-success${status === "success" ? " show" : ""}`}>
-        <b>✓ Message sent.</b> Thanks for reaching out — I read every message
-        personally and will get back to you, usually within 48 hours.
-      </div>
-
-      <div className={`form-error${status === "error" ? " show" : ""}`}>
-        <b>✕ Couldn&apos;t send.</b> Something went wrong on the way out. Please
-        email me directly at{" "}
-        <a href="mailto:ha.hemantagrawal@gmail.com" style={{ color: "var(--accent)" }}>
-          ha.hemantagrawal@gmail.com
-        </a>
-        .
+      <div role="status">
+        {status === "success" && (
+          <p className="mt-6 rounded-xl border border-cyan/50 bg-cyan/10 px-5 py-4">Message sent. I read every one personally and will reply by email.</p>
+        )}
+        {status === "error" && (
+          <p className="mt-6 rounded-xl border border-[#ff7b8a]/60 bg-[#ff7b8a]/10 px-5 py-4">
+            Your message was not sent. Your text is still here, so you can try again or email{" "}
+            <a className="text-link" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>.
+          </p>
+        )}
       </div>
     </form>
   );

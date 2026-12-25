@@ -436,8 +436,8 @@
 @media (max-width: 720px) {
   #ha-bot-root {
     right: 14px;
-    /* Clear the bottom dock, which itself rises with the safe-area inset */
-    bottom: calc(66px + max(12px, env(safe-area-inset-bottom, 12px)));
+    /* Rises with the safe-area inset */
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
   }
   .ha-bot-fab {
     width: 54px;
@@ -452,7 +452,7 @@
     width: auto;
     max-width: none;
     top: max(12px, env(safe-area-inset-top, 12px));
-    bottom: calc(132px + max(12px, env(safe-area-inset-bottom, 12px)));
+    bottom: calc(72px + max(12px, env(safe-area-inset-bottom, 12px)));
     height: auto;
     max-height: none;
   }
@@ -470,7 +470,7 @@
   .ha-bot-panel {
     left: 8px;
     right: 8px;
-    bottom: calc(122px + max(12px, env(safe-area-inset-bottom, 12px)));
+    bottom: calc(66px + max(12px, env(safe-area-inset-bottom, 12px)));
   }
   .ha-bot-head { padding: 12px 14px 10px; }
   .ha-bot-log { padding: 12px 12px 6px; }

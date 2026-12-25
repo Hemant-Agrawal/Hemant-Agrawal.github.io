@@ -1,0 +1,456 @@
+/**
+ * Every fact on the site lives here, so it can be checked in one place.
+ * Sources: the résumé PDF, the previous portfolio and the public repos.
+ * Only add a tool or an outcome you can point at.
+ */
+
+export const SITE_URL = "https://hemant-agrawal.github.io";
+
+export const PROFILE = {
+  name: "Hemant Agrawal",
+  role: "Software Development Engineer 3",
+  /** KnackLabs traded as CAW Studios (Chimps At Work Studios) before. Source: knacklabs.ai/about */
+  employer: "KnackLabs",
+  email: "ha.hemantagrawal@gmail.com",
+  linkedin: "https://www.linkedin.com/in/hemant-ag",
+  github: "https://github.com/Hemant-Agrawal",
+  whatsapp: "https://wa.me/918755988217",
+  phone: "+918755988217",
+  phoneLabel: "+91 87559 88217",
+  resume: "/assets/Hemant-Agrawal-Resume.pdf",
+};
+
+export const IDENTITY = [
+  "Forward Deployed Engineer",
+  "Full-Stack Engineer",
+  "AI Agent Developer",
+  "Automation Architect",
+  "AI Product Builder",
+];
+
+/** Given to me personally. Source: my LinkedIn profile. */
+export const RECOGNITION = [
+  { title: "Emerging Leader", detail: "KnackLabs (formerly CAW Studios), Q2 2026" },
+  { title: "Individual Contributor of the Month", detail: "Fixcraft, July 2022, for React Native work that took the app to its app store release" },
+];
+
+export const CERTIFICATE = {
+  title: "Generative AI Masterminds",
+  by: "Outskill, February 2025",
+  href: "https://learners.outskill.com/certificate/ede0bd0d-f101-4465-a79d-59adaf9ac7a2",
+};
+
+/** Recognition belongs to the company, not to me. Source: knacklabs.ai/newsroom */
+export const KNACKLABS = {
+  site: "https://www.knacklabs.ai",
+  newsroom: "https://www.knacklabs.ai/newsroom",
+  playbook: "https://www.knacklabs.ai/event/the-fde-playbook-how-to-build-and-grow-your-fde-team",
+  recognition: [
+    { title: "Best Firm for Forward Deployed Engineers", by: "Certified by AIM, 2026" },
+    { title: "OpenAI Select Partner", by: "OpenAI Partner Network, 2026" },
+    { title: "Claude Certified Services Partner", by: "Anthropic partner programme" },
+    { title: "Sarvam Launch Partner", by: "Sarvam Circle, 2026" },
+  ],
+};
+
+export const STAGES = [
+  {
+    n: "01",
+    title: "Understand the Problem",
+    body: "Start with the people who do the work. Understand the business requirements and find where automation or AI will make a real difference.",
+  },
+  {
+    n: "02",
+    title: "Architect the Solution",
+    body: "Choose the right shape for the problem: a system of record, a workflow or an agent. Then design the APIs, data and AI around it.",
+  },
+  {
+    n: "03",
+    title: "Build & Integrate",
+    body: "Get a working version in front of people early, then develop the frontend, backend, AI integrations and agent orchestration.",
+  },
+  {
+    n: "04",
+    title: "Deploy & Optimize",
+    body: "Ship to production, watch how it performs with real users and keep improving it until it is part of the daily work.",
+  },
+];
+
+export type Domain = {
+  id: "fullstack" | "llm" | "agents" | "automation" | "backend" | "frontend";
+  title: string;
+  skills: string[];
+  proof: string;
+};
+
+export const DOMAINS: Domain[] = [
+  {
+    id: "fullstack",
+    title: "Full-Stack Engineering",
+    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express.js", "Python", "Django", "REST APIs", "PostgreSQL", "MongoDB", "Redis", "Authentication", "Cloud Deployment"],
+    proof: "Used at KnackLabs, Fixcraft and Innostax since 2020",
+  },
+  {
+    id: "llm",
+    title: "AI & LLM Engineering",
+    skills: ["LLM Integration", "Claude / Anthropic API", "OpenAI API", "Gemini", "OpenAI Codex", "Claude Code", "Local models with Ollama", "Prompt Engineering", "Structured Outputs", "Tool Calling", "AI Application Development"],
+    proof: "Used in FinanceTracker and the homelab Claude gateway",
+  },
+  {
+    id: "agents",
+    title: "AI Agents & Multi-Agent Systems",
+    skills: ["Agent Orchestration", "Multi-Step Agent Workflows", "Model Context Protocol (MCP)", "Custom MCP Servers", "Tool Calling", "Human-in-the-Loop Systems", "LangChain", "LangGraph"],
+    proof: "Used in whoami-mcp on npm. Recently learned: LangChain and LangGraph",
+  },
+  {
+    id: "automation",
+    title: "AI Automation & Workflows",
+    skills: ["n8n", "Workflow Orchestration", "Webhook Integration", "API Automation", "WhatsApp Automation", "Meta API", "Email Automation", "Data Extraction", "Scheduled Jobs"],
+    proof: "Used in WhatsApp patient onboarding and the homelab n8n flows",
+  },
+  {
+    id: "backend",
+    title: "Backend & System Architecture",
+    skills: ["API Architecture", "Database Design", "Authentication Systems", "Background Jobs", "Queue Systems", "Docker", "Microservice Workflows", "GitLab CI", "GitHub Actions", "Google Cloud", "Nginx", "Grafana & Prometheus"],
+    proof: "Used in client CI/CD on Google Cloud and the homelab",
+  },
+  {
+    id: "frontend",
+    title: "Frontend & Product Engineering",
+    skills: ["Responsive UI", "Tailwind CSS", "Component Architecture", "Design Systems", "Storybook", "Progressive Web Apps", "Interactive Dashboards", "Framer Motion", "Three.js", "React Three Fiber", "Playwright", "Jest & RTL"],
+    proof: "Used in B2B SaaS modules, and on this page",
+  },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  kind: string;
+  /** Left out when there is no confirmed date. */
+  year?: string;
+  headline: string;
+  image?: { src: string; alt: string };
+  flow: { name: string; note: string }[];
+  problem: string;
+  solution: string;
+  architecture: string;
+  ai: string | null;
+  /** Replaces the default case-study text when ai is null. */
+  aiNote?: string;
+  stack: string[];
+  outcome: string;
+  live?: { href: string; label: string };
+  source?: string;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "whatsapp-patient-onboarding",
+    title: "WhatsApp patient onboarding",
+    kind: "Client automation for Dt. Sweta Agrawal",
+    headline: "New patients share their details in a chat, not on a form.",
+    flow: [
+      { name: "Patient", note: "Messages on WhatsApp" },
+      { name: "Meta API", note: "Receives and replies" },
+      { name: "n8n workflow", note: "Asks for each detail" },
+      { name: "Patient record", note: "Complete and consistent" },
+      { name: "Diet plan", note: "Based on that record" },
+    ],
+    problem:
+      "Before a diet plan can be written, a dietitian needs the same set of details from every patient. Collecting them by hand and keeping the records up to date took time away from the actual planning.",
+    solution:
+      "A simple WhatsApp automation, customised for the practice, that onboards each patient by asking for the required details and saving them in one place.",
+    architecture:
+      "The Meta API connects WhatsApp to an n8n workflow. The workflow guides the patient through onboarding, collects the required details and organises them into a record used to prepare the diet plan.",
+    ai: null,
+    aiNote: "This is an automation-first project. Its value comes from collecting complete, structured information, which gives each diet plan a more accurate starting point.",
+    stack: ["n8n", "Meta API", "WhatsApp"],
+    outcome: "Cut the time spent maintaining records by 50% and made diet plans more accurate, because they start from the information each patient provided.",
+  },
+  {
+    slug: "whoami-mcp",
+    title: "whoami-mcp",
+    kind: "MCP server and npm package",
+    year: "2026",
+    headline: "A professional profile any AI client can query as tools.",
+    flow: [
+      { name: "Profile JSON", note: "File or URL" },
+      { name: "Typed tools", note: "Validated with Zod" },
+      { name: "Transport", note: "stdio or HTTP" },
+      { name: "MCP client", note: "Claude, Cursor, VS Code" },
+    ],
+    problem:
+      "Ask an AI assistant about a person and it guesses. A résumé is written for people to read, so a model has no structured, reliable way to look up someone's roles, projects or skills.",
+    solution:
+      "A Model Context Protocol server that exposes one profile file as five tools: profile, experience, projects, skills and education. Any MCP client can call them and answer from real data.",
+    architecture:
+      "One tool registry sits behind three entry points: a library to build on, a local stdio server for desktop clients, and a stateless Streamable HTTP server that ships with Docker. The profile loads from a local path or a URL.",
+    ai: "An optional ask tool answers free-form questions grounded in the profile. It speaks the OpenAI-compatible chat API, so the model behind it can be hosted or local. It stays off until a provider is configured, and the data tools work without it.",
+    stack: ["TypeScript", "Node.js", "MCP SDK", "Zod", "Docker"],
+    outcome: "Published on npm under the MIT licence, with setup guides for Cursor, Claude Desktop, Claude Code, VS Code and Windsurf.",
+    live: { href: "https://www.npmjs.com/package/whoami-mcp", label: "View on npm" },
+    source: "https://github.com/Hemant-Agrawal/whoami-mcp",
+  },
+  {
+    slug: "finance-tracker",
+    title: "FinanceTracker",
+    kind: "AI-assisted finance app",
+    year: "2025",
+    headline: "Bank emails become categorised transactions, ready to review.",
+    image: { src: "/projects/finance.webp", alt: "FinanceTracker landing page with the headline Smart Money Management Made Simple" },
+    flow: [
+      { name: "Gmail", note: "Read-only OAuth" },
+      { name: "Clean text", note: "HTML stripped" },
+      { name: "LLM extraction", note: "Gemma 3, JSON output" },
+      { name: "Pending entry", note: "MongoDB" },
+      { name: "You approve", note: "Review queue" },
+    ],
+    problem:
+      "Expense trackers fail when people stop typing. Spending is already recorded in bank and UPI emails, but it is scattered across accounts and written in inconsistent formats.",
+    solution:
+      "A multi-account tracker for expenses, budgets and investments that reads transaction emails and drafts the entries for you. Each imported entry starts as pending, so a person confirms it.",
+    architecture:
+      "A Next.js App Router application with parallel routes for the dashboard panels and intercepted routes for editing in place. MongoDB holds accounts, transactions, investments and the source emails. Auth.js handles sign-in and Web Push delivers notifications.",
+    ai: "Email text goes to a Gemma 3 model running on Ollama with a prompt that asks for a fixed JSON shape: merchant, amount, date, category, tags and the matching payment method. Scheduled jobs also use the OpenAI API for portfolio valuation.",
+    stack: ["Next.js", "TypeScript", "MongoDB", "Ollama", "OpenAI API", "Gmail API", "Tailwind CSS", "Chart.js"],
+    outcome: "Live on Vercel with public source. It reduced manual tracking effort by 40%.",
+    live: { href: "https://finance-tracker-orpin-rho.vercel.app", label: "Open live demo" },
+    source: "https://github.com/Hemant-Agrawal/FinanceTracker",
+  },
+  {
+    slug: "homelab-agent-stack",
+    title: "Homelab agent stack",
+    kind: "Self-hosted agent platform",
+    year: "Ongoing",
+    headline: "My own infrastructure for running Claude, MCP tools and n8n.",
+    flow: [
+      { name: "Trigger", note: "Webhook or schedule" },
+      { name: "n8n", note: "Orchestration" },
+      { name: "Claude gateway", note: "Auth, limits, retries" },
+      { name: "MCP servers", note: "Files, data, APIs" },
+      { name: "Result", note: "Logged and monitored" },
+    ],
+    problem:
+      "Agent demos are easy. Running agents day after day raises harder questions about access, secrets, retries, cost and knowing what happened when something fails.",
+    solution:
+      "A self-hosted stack of Docker containers where I prototype agent workflows under realistic conditions, including inbox triage, a daily digest and pull request review.",
+    architecture:
+      "Nginx Proxy Manager terminates TLS and admin tools are reachable only through WireGuard. Portainer manages the containers. Postgres stores application and workflow state, Redis handles caching and the agent queue, and Prometheus with Grafana covers monitoring.",
+    ai: "n8n chains Claude calls, custom MCP tools, webhooks and human approval steps. A thin gateway in front of the Anthropic API adds authentication, logging, rate limits, retries and streaming in one place.",
+    stack: ["Claude", "MCP", "n8n", "Docker", "PostgreSQL", "Redis", "WireGuard", "Grafana"],
+    outcome: "A private environment of a dozen containers that I use and extend. It is not public, so there is no demo link.",
+  },
+  {
+    slug: "notification-platform",
+    title: "Notification Bot Platform",
+    kind: "Automation service",
+    year: "2024",
+    headline: "One service for reminders across push, WhatsApp and Telegram.",
+    flow: [
+      { name: "Reminder", note: "Schedule or event" },
+      { name: "Node.js service", note: "Modular channels" },
+      { name: "Channel adapter", note: "Chosen per message" },
+      { name: "Delivery", note: "Push, WhatsApp, Telegram" },
+    ],
+    problem: "Daily reminders and updates were being sent by hand, across several apps, with no shared place to manage them.",
+    solution: "A modular notification platform with a channel for each destination and a dedicated web app that receives push alerts.",
+    architecture: "A Dockerised Node.js service routes each message to a channel module. The companion frontend is a Progressive Web App that subscribes to Web Push.",
+    ai: null,
+    stack: ["Node.js", "Docker", "Web Push", "WhatsApp", "Telegram", "PWA"],
+    outcome: "Automated 60% of daily reminders and updates. The code is private.",
+  },
+  {
+    slug: "wisher",
+    title: "Wisher",
+    kind: "Full-stack web app",
+    year: "2025",
+    headline: "A personal Diwali greeting page in two steps.",
+    image: { src: "/projects/wisher.webp", alt: "Wisher message picker for creating a Diwali greeting" },
+    flow: [
+      { name: "Pick a message", note: "11 presets or your own" },
+      { name: "Pick a theme", note: "6 themes" },
+      { name: "Supabase", note: "Data and image storage" },
+      { name: "Share", note: "Link, image, WhatsApp" },
+    ],
+    problem: "Festival greetings are mostly forwarded images. Making something personal usually means opening a design tool.",
+    solution: "A two-step form that turns a name, a message and an optional photo into a themed, animated page with its own link.",
+    architecture: "A Next.js app writes each wish to Supabase Postgres and stores photos in a Supabase bucket, both behind row-level security policies. Each wish has its own dynamic route.",
+    ai: null,
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "anime.js"],
+    outcome: "Live on Vercel with public source.",
+    live: { href: "https://wisher-rose.vercel.app", label: "Open live demo" },
+    source: "https://github.com/Hemant-Agrawal/wisher",
+  },
+  {
+    slug: "this-portfolio",
+    title: "This portfolio",
+    kind: "Interactive 3D site",
+    year: "2026",
+    headline: "The site you are on, exported as static files.",
+    image: { src: "/projects/portfolio.webp", alt: "The hero of this portfolio with its 3D intelligence core" },
+    flow: [
+      { name: "Next.js", note: "Static export" },
+      { name: "React Three Fiber", note: "Loaded on demand" },
+      { name: "GitHub Actions", note: "Build on push" },
+      { name: "GitHub Pages", note: "Hosting" },
+    ],
+    problem: "A list of technologies says little about how someone builds. A portfolio can show it directly.",
+    solution: "A site whose diagrams, 3D scenes and terminal explain how I approach AI systems, while the text stays readable without any of them.",
+    architecture: "Next.js App Router pages are exported to static HTML. The 3D scenes load after the text, pause when off screen and respect the reduced motion setting.",
+    ai: "The chat assistant connects to a separate backend that streams answers built from my profile data.",
+    stack: ["Next.js", "TypeScript", "Three.js", "React Three Fiber", "GSAP", "Framer Motion", "Tailwind CSS"],
+    outcome: "Live on GitHub Pages with public source.",
+    live: { href: SITE_URL, label: "Open live site" },
+    source: "https://github.com/Hemant-Agrawal/Hemant-Agrawal.github.io",
+  },
+];
+
+/** Work in progress. No outcomes until there are some. */
+export const BUILDING = [
+  {
+    id: "power",
+    title: "Power trading analysis agents",
+    note: "Agents that scrape power trading information from the web and automate the analysis.",
+    flow: ["Web sources", "Scraping agents", "Automated analysis"],
+  },
+  {
+    id: "voice",
+    title: "Hotel booking voice agent",
+    note: "A voice agent that handles hotel bookings through conversation.",
+    flow: ["Guest speaks", "Voice agent", "Hotel booking"],
+  },
+];
+
+export const ARCHIVE = [
+  { title: "3D portfolio v0", note: "The first version of this site, built with React, Three.js and GSAP", year: "2023", href: "https://github.com/Hemant-Agrawal/Hemant-Agrawal.github.io/tree/archive/v0" },
+  { title: "Chat-e-Bot", note: "A Django chatbot for placement questions, using pattern matching and NLTK", year: "2020", href: "https://github.com/Hemant-Agrawal/Chat-e-Bot" },
+  { title: "Space Invasion", note: "An arcade shooter in Python and Pygame", year: "2023", href: "https://github.com/Hemant-Agrawal/Space-Invasion" },
+];
+
+export type Milestone = {
+  when: string;
+  title: string;
+  org: string;
+  kind: "work" | "education" | "milestone" | "award";
+  summary: string;
+  points?: string[];
+};
+
+export const JOURNEY: Milestone[] = [
+  {
+    when: "Now",
+    title: "Learning and building with AI agents",
+    org: "Independent work",
+    kind: "milestone",
+    summary: "Learned LangChain and LangGraph. Currently building agents for power trading analysis and a voice agent for hotel bookings.",
+  },
+  {
+    when: "Q2 2026",
+    title: "Recognised as an Emerging Leader",
+    org: "KnackLabs (formerly CAW Studios)",
+    kind: "award",
+    summary: "Company recognition for the second quarter of 2026.",
+  },
+  {
+    when: "Jan 2026 to now",
+    title: "Software Development Engineer 3",
+    org: "KnackLabs (formerly CAW Studios), Hyderabad",
+    kind: "work",
+    summary: "Promoted to lead larger modules, drive design decisions and mentor junior engineers. Now working mostly in a forward deployed role.",
+    points: [
+      "Own modules end to end, from architecture through release.",
+      "Drive technical design decisions and review proposals across the team.",
+      "Mentor junior engineers as they grow into the codebase.",
+    ],
+  },
+  {
+    when: "2026",
+    title: "Published whoami-mcp",
+    org: "Open source",
+    kind: "milestone",
+    summary: "Released an MCP server on npm that lets AI clients query a professional profile as tools.",
+  },
+  {
+    when: "May 2023 to Jan 2026",
+    title: "Software Development Engineer 2",
+    org: "KnackLabs (formerly CAW Studios), Hyderabad",
+    kind: "work",
+    summary: "Led the frontend of three core B2B SaaS modules.",
+    points: [
+      "Improved UI performance by 45% with route-based code splitting, ISR and image optimisation.",
+      "Moved legacy React flows to Next.js server components and cut bundle size by 30%.",
+      "Rolled out Playwright and React Testing Library suites with CI integration.",
+      "Helped build a shared component library used across several micro-frontends.",
+    ],
+  },
+  {
+    when: "2021 to 2023",
+    title: "Master of Computer Applications",
+    org: "Chandigarh University",
+    kind: "education",
+    summary: "Completed alongside full-time engineering work.",
+  },
+  {
+    when: "May 2022 to May 2023",
+    title: "Frontend Developer",
+    org: "Fixcraft, Gurugram",
+    kind: "work",
+    summary: "Moved three major React applications to Next.js and set up their delivery pipeline.",
+    points: [
+      "Reduced load times by up to 1.5 seconds through caching, compression and asset trimming.",
+      "Set up GitLab Runner on Google Cloud for CI/CD across several web projects.",
+      "Added service workers to ship a Progressive Web App.",
+      "Improved a React Native app and delivered its app store version. Named Individual Contributor of the Month in July 2022.",
+    ],
+  },
+  {
+    when: "May 2021 to May 2022",
+    title: "Software Development Engineer",
+    org: "Innostax Software Labs, Gurugram",
+    kind: "work",
+    summary: "Promoted from associate. Worked across UI, services and internal tools.",
+    points: [
+      "Built customer-facing dashboards that helped onboard four enterprise clients.",
+      "Added a chatroom with video using Twilio Programmable Video and Messaging.",
+      "Migrated a React and Bootstrap app to Next.js and Tailwind CSS.",
+      "Built an admin portal with Django Admin and endpoints with Node.js and Express.",
+      "Raised UI test coverage to 85% with Jest and React Testing Library.",
+    ],
+  },
+  {
+    when: "Nov 2020 to May 2021",
+    title: "Associate Software Engineer",
+    org: "Innostax Software Labs, Gurugram",
+    kind: "work",
+    summary: "First engineering role: responsive React interfaces, Express endpoints and automated tests.",
+  },
+  {
+    when: "2018 to 2021",
+    title: "Bachelor of Computer Applications",
+    org: "GLA University, Mathura",
+    kind: "education",
+    summary: "Formal grounding in computer science.",
+  },
+];
+
+export const HOMELAB = [
+  { group: "Agents", note: "Where the reasoning happens", items: [
+    { name: "n8n", desc: "Chains Claude calls, MCP tools, webhooks, schedules and human approval steps." },
+    { name: "MCP servers", desc: "Small, typed servers that give Claude access to data, files, search and internal APIs." },
+    { name: "Claude gateway", desc: "Sits in front of the Anthropic API and adds auth, logging, rate limits, retries and streaming." },
+  ]},
+  { group: "Data", note: "Kept boring on purpose", items: [
+    { name: "PostgreSQL", desc: "Stores application data and n8n state." },
+    { name: "Redis", desc: "Handles caching and the agent queue." },
+  ]},
+  { group: "Access", note: "Nothing sensitive faces the internet", items: [
+    { name: "WireGuard", desc: "Admin tools are reachable only through the VPN." },
+    { name: "Nginx Proxy Manager", desc: "Reverse proxy with automatic TLS, internal subdomains and access lists." },
+    { name: "Vaultwarden", desc: "Self-hosted secrets." },
+  ]},
+  { group: "Operations", note: "How I know it works", items: [
+    { name: "Portainer", desc: "Manages container health, logs, stacks and volumes." },
+    { name: "Grafana and Prometheus", desc: "Dashboards for container health, agent latency and LLM cost." },
+    { name: "Watchtower", desc: "Pulls image updates on a schedule." },
+  ]},
+];
