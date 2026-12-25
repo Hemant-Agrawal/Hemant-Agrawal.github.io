@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { Projects } from "@/components/sections/Projects";
 import { ConnectCta } from "@/components/sections/KnowMore";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Case studies by Hemant Agrawal: an MCP server on npm, an AI-assisted finance app, a self-hosted agent stack, automation services and web apps.",
-  alternates: { canonical: "/projects/" },
-};
+export const metadata = pageMeta({
+  title: "AI Agent & Automation Projects",
+  description: "Case studies by Hemant Agrawal: WhatsApp automation with n8n, an MCP server on npm, an AI finance app and a self-hosted agent stack, with architecture and results.",
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
-  return <div className="pt-10"><Projects all /><ConnectCta /></div>;
+  return <div className="pt-10"><Projects /><ConnectCta /></div>;
 }

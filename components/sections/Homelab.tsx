@@ -6,22 +6,21 @@ import { Flow } from "./ProjectVisual";
 
 const project = PROJECTS.find((p) => p.slug === "homelab-agent-stack")!;
 
-export function Homelab({ full = false }: { full?: boolean }) {
+export function Homelab() {
   return (
     <section id="homelab" className="section-y">
       <div className="wrap">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionHeading as={full ? "h1" : "h2"} title="The lab where I test agents for real.">
+            <SectionHeading as="h1" title="The lab where I test agents for real.">
               <p>A self-hosted stack of Docker containers. It gives me a place to break things, ship things and learn what it takes to keep an agent running.</p>
             </SectionHeading>
             <div className="mt-9">
-              {full ? <KnowMore href="/projects/homelab-agent-stack" about="the homelab case study" /> : <KnowMore href="/homelab" about="my homelab" />}
+              <KnowMore href="/projects/homelab-agent-stack" about="the homelab case study" />
             </div>
           </div>
           <Live className="glass rounded-panel p-5 sm:p-8"><Flow project={project} /></Live>
         </div>
-        {full && (
           <div className="mt-24 border-t border-line">
             {HOMELAB.map((g) => (
               <section key={g.group} className="grid gap-x-14 gap-y-7 border-b border-line py-12 lg:grid-cols-[16rem_1fr]">
@@ -32,7 +31,6 @@ export function Homelab({ full = false }: { full?: boolean }) {
               </section>
             ))}
           </div>
-        )}
       </div>
     </section>
   );

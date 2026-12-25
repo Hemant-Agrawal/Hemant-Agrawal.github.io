@@ -1,36 +1,25 @@
-import type { Metadata } from "next";
-import { AgentLab } from "@/components/sections/AgentLab";
-import { AiProfile } from "@/components/sections/AiProfile";
-import { Automation } from "@/components/sections/Automation";
+import { JsonLd } from "@/components/JsonLd";
 import { Contact } from "@/components/sections/Contact";
-import { Expertise } from "@/components/sections/Expertise";
-import { Fde } from "@/components/sections/Fde";
 import { Hero } from "@/components/sections/Hero";
-import { Homelab } from "@/components/sections/Homelab";
-import { Journey } from "@/components/sections/Journey";
-import { Projects } from "@/components/sections/Projects";
-import { Recognition } from "@/components/sections/Recognition";
-import { TechBubbles } from "@/components/sections/TechBubbles";
-import { Workspace } from "@/components/sections/Workspace";
+import { HomeExperience } from "@/components/sections/HomeExperience";
+import { HomeWork } from "@/components/sections/HomeWork";
+import { HowIWork } from "@/components/sections/HowIWork";
+import { PROFILE_SCHEMA, SITE_DESCRIPTION, pageMeta } from "@/lib/seo";
+import { Services } from "@/components/sections/Services";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
 
+/** Kept short on purpose. Detail belongs on the full pages. */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <TechBubbles />
-      <Recognition />
-      <Fde />
-      <Projects />
-      <Expertise />
-      <AgentLab />
-      <Automation />
-      <Homelab />
-      <Journey />
-      <AiProfile />
-      <Workspace />
+      <HomeWork />
+      <Services />
+      <HowIWork />
+      <HomeExperience />
       <Contact />
+      <JsonLd data={PROFILE_SCHEMA} />
     </>
   );
 }

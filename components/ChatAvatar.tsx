@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useRouter } from "next/navigation";
+import { quickAnswer } from "@/lib/quickAnswers";
 import "./chat-avatar.css";
 
 type Role = "user" | "assistant";
@@ -18,13 +19,17 @@ const STORAGE_KEY = "ha-bot-history-v1";
 const TEASER_KEY = "ha-bot-teaser-dismissed-v1";
 const MAX_HISTORY = 40;
 
-const WELCOME = `Hey! 👋 I'm <strong>Hemant's AI assistant</strong> — I can answer questions about his experience, stack, AI work, or how to get in touch. What would you like to know?`;
+// Without a backend the chat gives prepared answers, so it does not call itself an AI.
+const LIVE = !!process.env.NEXT_PUBLIC_CHAT_API_URL;
+const WELCOME = LIVE
+  ? `Hey! 👋 I'm <strong>Hemant's AI assistant</strong>. Ask about Hemant's experience, stack, AI work or how to get in touch.`
+  : `Hey! 👋 I have <strong>quick answers about Hemant</strong>: experience, stack, AI work, hiring and how to get in touch.`;
 
 const SUGGESTIONS = [
   "Tell me about Hemant",
-  "What's his stack?",
+  "Which stack?",
   "AI projects?",
-  "How can I contact him?",
+  "How do I hire Hemant?",
 ];
 
 // Facts + persona live in the Envoy backend (built per-request from the
@@ -107,9 +112,6 @@ async function callChatApi(
   if (!text.trim()) throw new Error("Empty reply");
   return text.trim();
 }
-
-const FALLBACK_REPLY = `I can't reach my brain from this environment yet. You can still <a href="/contact/">contact Hemant directly</a> — he'll get back to you fast.`;
-const ERROR_REPLY = `Something went sideways. You can try again, or reach Hemant on <a href="/contact/">the contact page</a>.`;
 
 export function ChatAvatar() {
   const [open, setOpen] = useState(false);
@@ -213,7 +215,7 @@ export function ChatAvatar() {
 
       if (!endpoint) {
         setPending(false);
-        setHistory((h) => [...h, { role: "assistant", content: FALLBACK_REPLY }]);
+        setHistory((h) => [...h, { role: "assistant", content: quickAnswer(text) }]);
         return;
       }
 
@@ -227,7 +229,7 @@ export function ChatAvatar() {
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
         console.warn("[ha-bot]", err);
-        setHistory((h) => [...h, { role: "assistant", content: ERROR_REPLY }]);
+        setHistory((h) => [...h, { role: "assistant", content: quickAnswer(text) }]);
       } finally {
         setPending(false);
       }
@@ -300,7 +302,7 @@ export function ChatAvatar() {
           handleOpen();
         }}
       >
-        Hi! Ask me anything about Hemant.
+        {LIVE ? "Hi! Ask me anything about Hemant." : "Hi! Quick questions about Hemant?"}
         <button
           type="button"
           className="x"
@@ -454,7 +456,7 @@ export function ChatAvatar() {
       <button
         type="button"
         className="ha-bot-fab"
-        aria-label="Open chat assistant"
+        aria-label="HA, open chat assistant"
         aria-expanded={open}
         onClick={() => (open ? setOpen(false) : handleOpen())}
       >

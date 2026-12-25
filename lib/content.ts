@@ -20,14 +20,6 @@ export const PROFILE = {
   resume: "/assets/Hemant-Agrawal-Resume.pdf",
 };
 
-export const IDENTITY = [
-  "Forward Deployed Engineer",
-  "Full-Stack Engineer",
-  "AI Agent Developer",
-  "Automation Architect",
-  "AI Product Builder",
-];
-
 /** Given to me personally. Source: my LinkedIn profile. */
 export const RECOGNITION = [
   { title: "Emerging Leader", detail: "KnackLabs (formerly CAW Studios), Q2 2026" },
@@ -52,6 +44,24 @@ export const KNACKLABS = {
     { title: "Sarvam Launch Partner", by: "Sarvam Circle, 2026" },
   ],
 };
+
+/** What people can hire me for. Each title is also a topic in the contact form. */
+export const SERVICES = [
+  { id: "agents", title: "Build an AI agent", body: "An agent that does a real job with your tools and data, and asks a person before anything risky." },
+  { id: "automation", title: "Automate a workflow", body: "WhatsApp, email, forms and spreadsheets connected with n8n, so your team stops copying data by hand." },
+  { id: "product", title: "Build a product", body: "A web app from first idea to production: interface, API, database, AI and deployment." },
+  { id: "hire", title: "Hire me for a role", body: "An engineer who works next to your users and owns the outcome, from architecture to release." },
+];
+
+export const TOPICS = SERVICES.map((s) => s.title);
+
+/** One-line version of STAGES for the home page. */
+export const STEPS = [
+  { title: "Understand", body: "Sit with the people who do the work and find what is worth fixing." },
+  { title: "Design", body: "Pick the simplest shape that works: an app, a workflow or an agent." },
+  { title: "Build", body: "Get a working version in your hands early, then improve it with you." },
+  { title: "Stay", body: "Ship it, watch it in real use and keep going until it sticks." },
+];
 
 export const STAGES = [
   {

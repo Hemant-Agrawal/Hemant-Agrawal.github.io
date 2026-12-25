@@ -11,7 +11,7 @@ const COMMANDS: Record<string, () => ReactNode> = {
   whoami: () => `${PROFILE.name}. ${PROFILE.role} at ${PROFILE.employer}. Builds full-stack products with AI in them.`,
   skills: () => DOMAINS.map((d) => <span key={d.id} className="block">{d.title}: <span className="text-muted">{d.skills.slice(0, 5).join(", ")}</span></span>),
   projects: () => PROJECTS.map((p) => <span key={p.slug} className="block">{p.title}: <span className="text-muted">{p.headline}</span></span>),
-  contact: () => <>Email <a className="underline decoration-cyan underline-offset-4" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></>,
+  contact: () => <>Email <a className="underline decoration-accent underline-offset-4" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></>,
 };
 
 const BOOT = "initialize developer-profile";
@@ -19,7 +19,7 @@ const BOOT_LINES = ["Loading engineering capabilities...", "Full-stack systems: 
 
 const bootOutput = (lines: number) => BOOT_LINES.slice(0, lines).map((l, i) => {
   const [a, b] = l.split(": ");
-  return <span key={i} className="block min-h-[1.6em]">{a}{b && <>: <span className="text-cyan">{b}</span></>}</span>;
+  return <span key={i} className="block min-h-[1.6em]">{a}{b && <>: <span className="text-accent">{b}</span></>}</span>;
 });
 
 export function Terminal() {
@@ -56,17 +56,17 @@ export function Terminal() {
     setEntries((x) => [...x, { cmd, out }]);
   };
 
-  const prompt = <span className="text-[#a98bff]">$ </span>;
+  const prompt = <span className="text-gold">$ </span>;
   return (
     <div ref={root} className="glass flex h-[25rem] flex-col lg:h-[33.5rem] overflow-hidden rounded-panel font-mono text-[0.86rem] leading-relaxed">
       <p className="border-b border-line px-5 py-3 text-muted">Terminal</p>
       <div ref={log} data-lenis-prevent tabIndex={0} role="log" aria-label="Terminal output" className="grow overflow-y-auto px-5 py-4">
-        {showBoot && <div>{prompt}{BOOT.slice(0, boot)}<div className="mt-1 text-[#c3c8d3]">{bootOutput(Math.max(0, Math.floor((boot - BOOT.length) / 5)))}</div></div>}
-        {entries.map((x, i) => <div key={i} className="mt-3">{prompt}{x.cmd}<div className="mt-1 text-[#c3c8d3]">{x.out}</div></div>)}
+        {showBoot && <div>{prompt}{BOOT.slice(0, boot)}<div className="mt-1 text-soft">{bootOutput(Math.max(0, Math.floor((boot - BOOT.length) / 5)))}</div></div>}
+        {entries.map((x, i) => <div key={i} className="mt-3">{prompt}{x.cmd}<div className="mt-1 text-soft">{x.out}</div></div>)}
       </div>
-      <form onSubmit={run} className="flex items-center gap-2 border-t border-line px-5 focus-within:bg-white/[0.03]">
-        <label htmlFor="terminal-input" className="text-[#a98bff]">$<span className="sr-only"> Terminal command</span></label>
-        <input ref={input} id="terminal-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type help and press Enter" autoComplete="off" autoCapitalize="off" spellCheck={false} className="h-13 grow bg-transparent text-base outline-none placeholder:text-[#7d8493] sm:text-[0.86rem]" />
+      <form onSubmit={run} className="flex items-center gap-2 border-t border-line px-5 focus-within:bg-text/[0.03]">
+        <label htmlFor="terminal-input" className="text-gold">$<span className="sr-only"> Terminal command</span></label>
+        <input ref={input} id="terminal-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type help and press Enter" autoComplete="off" autoCapitalize="off" spellCheck={false} className="h-13 grow bg-transparent text-base outline-none placeholder:text-muted sm:text-[0.86rem]" />
       </form>
     </div>
   );

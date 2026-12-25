@@ -25,8 +25,8 @@ const agentTall = (i: number): Point => [i === 6 ? 50 : i % 2 ? 75.5 : 24.5, 31 
 
 const STATE = {
   idle: { label: "", ring: "border-line", dot: "bg-muted/60" },
-  working: { label: "Working", ring: "border-cyan shadow-[0_0_30px_-4px_rgb(0_217_255/0.75)]", dot: "bg-cyan shadow-[0_0_10px_var(--color-cyan)]" },
-  done: { label: "Done", ring: "border-blue/70", dot: "bg-blue" },
+  working: { label: "Working", ring: "border-accent shadow-[0_0_30px_-4px_color-mix(in_srgb,var(--color-accent)_75%,transparent)]", dot: "bg-accent shadow-[0_0_10px_var(--color-accent)]" },
+  done: { label: "Done", ring: "border-sapphire/70", dot: "bg-sapphire" },
 };
 
 export function AgentGraph() {
@@ -68,7 +68,7 @@ export function AgentGraph() {
     <div className="glass overflow-hidden rounded-panel">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
         <div>
-          <h3 className="text-lg">Agent architecture</h3>
+          <h2 className="text-lg" style={{ letterSpacing: "-0.02em" }}>Agent architecture</h2>
           <p className="text-[0.9rem] text-muted">A reference design. No agents are running on this page.</p>
         </div>
         <button type="button" className="btn btn-ghost !min-h-11 !py-2" disabled={running} onClick={() => setStage(0)}>
@@ -77,7 +77,7 @@ export function AgentGraph() {
         </button>
       </div>
 
-      <Live className="relative mx-auto h-[53rem] w-full bg-[radial-gradient(rgb(146_153_168/0.13)_1px,transparent_1px)] [background-size:26px_26px] min-[1180px]:h-[37rem]">
+      <Live className="relative mx-auto h-[53rem] w-full bg-[radial-gradient(color-mix(in_srgb,var(--color-muted)_13%,transparent)_1px,transparent_1px)] [background-size:26px_26px] min-[1180px]:h-[37rem]">
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
           {edges.map(([a, b]) => {
             const lit = selected === a || selected === b;
@@ -85,8 +85,8 @@ export function AgentGraph() {
             const d = path(byId[a].at, byId[b].at);
             return (
               <g key={a + b} fill="none" className="transition-opacity duration-300" opacity={active || lit ? 1 : 0.5}>
-                <path d={d} vectorEffect="non-scaling-stroke" stroke={active ? "#397bff" : "rgb(146 153 168 / 0.4)"} strokeWidth={active ? 2 : 1} />
-                <path d={d} vectorEffect="non-scaling-stroke" className="flow-line" stroke={active || lit ? "#00d9ff" : "#5f8fff"} strokeWidth={2.5} strokeLinecap="round" />
+                <path d={d} vectorEffect="non-scaling-stroke" stroke={active ? "var(--color-sapphire)" : "color-mix(in srgb,var(--color-muted) 40%,transparent)"} strokeWidth={active ? 2 : 1} />
+                <path d={d} vectorEffect="non-scaling-stroke" className="flow-line" stroke={active || lit ? "var(--color-accent)" : "var(--color-sapphire)"} strokeWidth={2.5} strokeLinecap="round" />
               </g>
             );
           })}
@@ -105,13 +105,13 @@ export function AgentGraph() {
                   onPointerEnter={(e) => e.pointerType === "mouse" && setSelected(n.id)}
                   onFocus={() => setSelected(n.id)}
                   onClick={() => setSelected(n.id)}
-                  className={`flex items-center border bg-raised text-left leading-tight transition-[border-color,box-shadow,background-color] duration-300 hover:bg-[#1e2432] aria-pressed:bg-[#1e2432] ${s.ring} ${
+                  className={`flex items-center border bg-raised text-left leading-tight transition-[border-color,box-shadow,background-color] duration-300 hover:bg-hover aria-pressed:bg-hover ${s.ring} ${
                     agent
                       ? "w-[9.3rem] gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-medium min-[1180px]:w-56 min-[1180px]:text-[0.92rem]"
                       : "w-52 gap-3 rounded-2xl px-4 py-3 text-[0.92rem] font-semibold min-[1180px]:w-[7.9rem] min-[1180px]:flex-col min-[1180px]:py-5 min-[1180px]:text-center"
                   }`}
                 >
-                  <Icon aria-hidden="true" strokeWidth={1.6} className={`shrink-0 ${agent ? "size-5 text-cyan" : "size-6 text-[#a98bff]"}`} />
+                  <Icon aria-hidden="true" strokeWidth={1.6} className={`shrink-0 ${agent ? "size-5 text-accent" : "size-6 text-gold"}`} />
                   <span className="grow">{n.name}</span>
                   <span className={`size-2 shrink-0 rounded-full transition-colors duration-300 ${s.dot}`}><span className="sr-only">{s.label}</span></span>
                 </button>
@@ -125,7 +125,7 @@ export function AgentGraph() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={info.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} className="grid gap-x-10 gap-y-2 sm:grid-cols-[15rem_1fr_auto]">
             <p className="font-display text-lg font-semibold">{info.name}</p>
-            <p className="max-w-[62ch] text-[#c3c8d3]">{info.desc}</p>
+            <p className="max-w-[62ch] text-soft">{info.desc}</p>
             {info.uses && <p className="text-[0.9rem] text-muted sm:max-w-44 sm:text-right">Uses {info.uses}</p>}
           </motion.div>
         </AnimatePresence>

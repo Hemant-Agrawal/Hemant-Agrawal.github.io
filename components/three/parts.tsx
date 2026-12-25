@@ -5,9 +5,25 @@ import { useFrame } from "@react-three/fiber";
 import { Billboard, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
-export const BLUE = new THREE.Color("#397bff");
-export const CYAN = new THREE.Color("#00d9ff");
-export const VIOLET = new THREE.Color("#895cff");
+/*
+ * Scene colours. The objects keep their identity and change value with the theme;
+ * each Canvas is keyed by theme, so everything built from them is rebuilt together.
+ */
+export const BLUE = new THREE.Color();
+export const CYAN = new THREE.Color();
+export const VIOLET = new THREE.Color();
+/** Centre of a glow: white on dark, deep on light, where white would vanish. */
+export const HOT = new THREE.Color();
+export const look = { light: false, blending: THREE.AdditiveBlending as THREE.Blending };
+
+export function applyLook(light: boolean) {
+  look.light = light;
+  look.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+  BLUE.set(light ? "#3d62f0" : "#4668ee");
+  CYAN.set(light ? "#2a49d6" : "#93abff");
+  VIOLET.set(light ? "#c08a35" : "#d9ac6c");
+  HOT.set(light ? "#1c33a8" : "#ffffff");
+}
 
 /** Repeatable random numbers, so the scene looks the same on each visit. */
 export function seeded(seed: number) {
@@ -24,11 +40,11 @@ export function Studio() {
   return (
     <>
       <Environment resolution={128} frames={1}>
-        <color attach="background" args={["#05060a"]} />
+        <color attach="background" args={[look.light ? "#c9d2ee" : "#05060a"]} />
         <Lightformer form="rect" intensity={7} color="#ffffff" position={[0, 5, 3]} scale={[7, 1.2, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={6} color="#397bff" position={[-5, 0, 2]} scale={[2, 7, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={5} color="#895cff" position={[5, -1, 1]} scale={[2, 6, 1]} target={[0, 0, 0]} />
-        <Lightformer form="ring" intensity={4} color="#00d9ff" position={[2, -4, 3]} scale={2} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={6} color={look.light ? "#5b7bff" : "#4668ee"} position={[-5, 0, 2]} scale={[2, 7, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={5} color="#e0b270" position={[5, -1, 1]} scale={[2, 6, 1]} target={[0, 0, 0]} />
+        <Lightformer form="ring" intensity={4} color="#93abff" position={[2, -4, 3]} scale={2} target={[0, 0, 0]} />
       </Environment>
       <directionalLight position={[3, 5, 4]} intensity={1.4} />
     </>
@@ -53,7 +69,7 @@ export function Glow({ size, inner = CYAN, outer = BLUE, strength = 1 }: { size:
     <Billboard>
       <mesh>
         <planeGeometry args={[size, size]} />
-        <shaderMaterial args={[{ uniforms, vertexShader: glowVertex, fragmentShader: glowFragment }]} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+        <shaderMaterial args={[{ uniforms, vertexShader: glowVertex, fragmentShader: glowFragment }]} transparent depthWrite={false} blending={look.blending} />
       </mesh>
     </Billboard>
   );
@@ -89,7 +105,7 @@ export function Dust({ count, spread }: { count: number; spread: [number, number
       .setAttribute("position", new THREE.BufferAttribute(pos, 3))
       .setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
   }, [count, sx, sy, sz]);
-  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uDpr: { value: 1 }, uColor: { value: new THREE.Color("#8fb6ff") } }), []);
+  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uDpr: { value: 1 }, uColor: { value: new THREE.Color(look.light ? "#6f82c9" : "#b3bfe8") } }), []);
 
   useFrame((s) => {
     if (!mat.current) return;
@@ -99,7 +115,7 @@ export function Dust({ count, spread }: { count: number; spread: [number, number
 
   return (
     <points geometry={geometry} frustumCulled={false}>
-      <shaderMaterial ref={mat} args={[{ uniforms, vertexShader: dustVertex, fragmentShader: dustFragment }]} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <shaderMaterial ref={mat} args={[{ uniforms, vertexShader: dustVertex, fragmentShader: dustFragment }]} transparent depthWrite={false} blending={look.blending} />
     </points>
   );
 }

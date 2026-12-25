@@ -33,7 +33,7 @@ export function Fde() {
       });
       gsap.utils.toArray<HTMLElement>("[data-stage]").forEach((el) => {
         gsap.from(el.querySelector("[data-dot]"), {
-          backgroundColor: "#10131a", boxShadow: "0 0 0 0 rgb(0 217 255 / 0)", duration: 0.4,
+          backgroundColor: "var(--color-surface)", boxShadow: "0 0 0 0 color-mix(in srgb,var(--color-accent) 0%,transparent)", duration: 0.4,
           scrollTrigger: { trigger: el, start: "top 65%", toggleActions: "play none none reverse" },
         });
       });
@@ -59,10 +59,10 @@ export function Fde() {
 
           <ol data-stages className="relative">
             <span aria-hidden="true" className="absolute bottom-0 left-[1.1875rem] top-3 w-0.5 bg-line" />
-            <span ref={line} aria-hidden="true" className="absolute bottom-0 left-[1.1875rem] top-3 w-0.5 origin-top bg-gradient-to-b from-blue via-cyan to-violet" />
+            <span ref={line} aria-hidden="true" className="absolute bottom-0 left-[1.1875rem] top-3 w-0.5 origin-top bg-gradient-to-b from-sapphire via-accent to-gold" />
             {STAGES.map((s) => (
               <li key={s.n} data-stage className="relative pb-14 pl-16 last:pb-0">
-                <span data-dot className="absolute left-0 top-0 grid size-10 place-items-center rounded-full border border-cyan/60 bg-[#12355f] font-display text-sm font-semibold shadow-[0_0_24px_0_rgb(0_217_255/0.45)]">{s.n}</span>
+                <span data-dot className="absolute left-0 top-0 grid size-10 place-items-center rounded-full border border-accent/60 bg-tint font-display text-sm font-semibold shadow-[0_0_24px_0_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">{s.n}</span>
                 <h3 className="pt-1 text-2xl">{s.title}</h3>
                 <p className="mt-3 max-w-[46ch] text-muted">{s.body}</p>
               </li>
@@ -74,7 +74,7 @@ export function Fde() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <div>
               <h3 className="text-[clamp(1.6rem,2.8vw,2.3rem)]">My role at KnackLabs</h3>
-              <p className="mt-4 text-[#c3c8d3]">
+              <p className="mt-4 text-soft">
                 My title is SDE 3, and most of my work is now forward deployed.
               </p>
               <p className="mt-4 text-muted">
@@ -91,7 +91,7 @@ export function Fde() {
               <ul className="mt-3 border-t border-line">
                 {KNACKLABS.recognition.map((r, i) => (
                   <li key={r.title} className="flex items-start gap-4 border-b border-line py-4">
-                    <Award aria-hidden="true" strokeWidth={1.5} className={`mt-0.5 size-6 shrink-0 ${i === 0 ? "text-cyan" : "text-muted"}`} />
+                    <Award aria-hidden="true" strokeWidth={1.5} className={`mt-0.5 size-6 shrink-0 ${i === 0 ? "text-accent" : "text-muted"}`} />
                     <div><p className={i === 0 ? "text-lg font-semibold" : "font-semibold"}>{r.title}</p><p className="text-[0.92rem] text-muted">{r.by}</p></div>
                   </li>
                 ))}

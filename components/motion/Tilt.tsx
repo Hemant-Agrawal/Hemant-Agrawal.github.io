@@ -31,7 +31,7 @@ export function Tilt({ children, className = "", max = 5 }: Props) {
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
-        style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(57 123 255 / 0.16), transparent 70%)" }}
+        style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb,var(--color-sapphire) 16%,transparent), transparent 70%)" }}
       />
     </div>
   );

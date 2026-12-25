@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { BLUE, CYAN, Dust, Glow, Studio, VIOLET, pointer } from "./parts";
+import { BLUE, CYAN, Dust, Glow, HOT, Studio, VIOLET, applyLook, look, pointer } from "./parts";
+import { useTheme } from "@/lib/theme";
 import type { SceneProps } from "./SceneMount";
 
 const RINGS = [
@@ -28,16 +29,16 @@ function Gyroscope({ still }: { still: boolean }) {
 
   return (
     <group ref={root}>
-      <Glow size={6.4} inner={BLUE} outer={VIOLET} strength={0.45} />
-      <Glow size={2.4} inner={new THREE.Color("#ffffff")} outer={CYAN} strength={0.9} />
+      <Glow size={6.4} inner={BLUE} outer={VIOLET} strength={look.light ? 0.28 : 0.4} />
+      <Glow size={2.4} inner={look.light ? BLUE : HOT} outer={CYAN} strength={look.light ? 0.55 : 0.85} />
       <mesh>
         <icosahedronGeometry args={[0.5, 1]} />
-        <meshPhysicalMaterial color="#9fbcff" metalness={0.9} roughness={0.1} iridescence={1} emissive="#1d4bb0" emissiveIntensity={0.8} flatShading />
+        <meshPhysicalMaterial color="#9db2ff" metalness={0.9} roughness={0.1} iridescence={1} emissive="#2a49d6" emissiveIntensity={0.8} flatShading />
       </mesh>
       {RINGS.map((x, i) => (
         <mesh key={x.r} ref={(m) => { rings.current[i] = m; }} rotation={[0.9 + i * 0.7, 0.5 * i, 0.4]}>
           <torusGeometry args={[x.r, x.tube, 24, 160]} />
-          <meshPhysicalMaterial color="#c9d5ff" metalness={1} roughness={0.14} clearcoat={1} />
+          <meshPhysicalMaterial color={i === 1 ? "#e3c08d" : look.light ? "#9fb0e8" : "#cfd8fb"} metalness={1} roughness={0.14} clearcoat={1} />
         </mesh>
       ))}
     </group>
@@ -45,8 +46,11 @@ function Gyroscope({ still }: { still: boolean }) {
 }
 
 export default function ContactObject({ active, still, compact, onReady }: SceneProps) {
+  const { light } = useTheme();
+  applyLook(light);
   return (
     <Canvas
+      key={light ? "light" : "dark"}
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 8], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
