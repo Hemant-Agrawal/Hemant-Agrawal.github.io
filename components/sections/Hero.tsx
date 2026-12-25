@@ -17,7 +17,7 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
 export function Hero() {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden pt-16 lg:min-h-svh lg:justify-center lg:gap-9 lg:pb-10">
+    <section id="home" className="relative isolate flex flex-col overflow-hidden pt-16 lg:min-h-svh lg:justify-center lg:gap-9 lg:pb-10">
       <div aria-hidden="true" className="absolute inset-0 -z-20" style={{ background: "radial-gradient(70% 60% at 78% 45%, rgb(57 123 255 / 0.16), transparent 70%), radial-gradient(45% 50% at 95% 90%, rgb(137 92 255 / 0.16), transparent 70%)" }} />
 
       <div className="wrap pt-12 lg:pt-10">
@@ -25,8 +25,8 @@ export function Hero() {
           <h1 className="rise max-w-[8.6em] text-[clamp(2.55rem,4.9vw,4.4rem)]">
             Engineering the Future with AI, Code &amp; Automation.
           </h1>
-          <p className="rise mt-7 max-w-[50ch] text-lg text-[#c3c8d3]" style={delay(0.12)}>
-            I&apos;m an SDE 3 at KnackLabs with <YearsCount /> years of experience, working mostly as a forward deployed engineer. I stay close to the problem,
+          <p className="rise mt-7 max-w-[45ch] lg:max-w-[35ch] xl:max-w-[45ch] text-lg text-[#c3c8d3]" style={delay(0.12)}>
+            I&apos;m Hemant Agrawal, an SDE 3 at KnackLabs with <YearsCount /> years of experience, working mostly as a forward deployed engineer. I stay close to the problem,
             then design, build and ship the AI agents, automations and products that solve it.
           </p>
           <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.22)}>
