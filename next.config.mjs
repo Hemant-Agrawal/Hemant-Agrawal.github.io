@@ -15,7 +15,8 @@ const nextConfig = {
   images: { unoptimized: true },
   basePath,
   assetPrefix: basePath || undefined,
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // BUILD_TIME gives YearsCount the same starting value in the HTML and in the browser.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, BUILD_TIME: new Date().toISOString() },
 };
 
 export default nextConfig;
