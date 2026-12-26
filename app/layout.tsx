@@ -6,6 +6,7 @@ import { ChatAvatar } from "@/components/ChatAvatar";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SectionTransitions } from "@/components/motion/SectionTransitions";
+import { IconMotion } from "@/components/motion/IconMotion";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { JsonLd } from "@/components/JsonLd";
 import { PROFILE, SITE_URL } from "@/lib/content";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <SmoothScroll />
+        <IconMotion />
         <SectionTransitions />
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>

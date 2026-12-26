@@ -5,6 +5,7 @@ import { HomeExperience } from "@/components/sections/HomeExperience";
 import { HomeWork } from "@/components/sections/HomeWork";
 import { HowIWork } from "@/components/sections/HowIWork";
 import { PROFILE_SCHEMA, SITE_DESCRIPTION, pageMeta } from "@/lib/seo";
+import { WhyMe } from "@/components/sections/WhyMe";
 import { Services } from "@/components/sections/Services";
 
 export const metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
@@ -14,6 +15,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <WhyMe />
       <HomeWork />
       <Services />
       <HowIWork />

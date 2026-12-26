@@ -84,7 +84,7 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
         <textarea id={`${id}-note`} name="note" rows={3} placeholder="What are you trying to solve?" className="mt-2" />
       </details>}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <p className="mt-3 text-[0.92rem] text-muted">{compact ? "Leave your email and I will reach out. I only use it to reply." : "Your email is all I need. I only use it to reply."}</p>
+      <p className="mt-3 text-[0.92rem] text-muted">{compact ? "I usually reply within 48 hours, and only use your email for that." : "Your email is all I need. I only use it to reply."}</p>
       <div role="status">
         {status === "error" && (
           <p className="mt-4 rounded-xl border border-[#ff7b8a]/60 bg-[#ff7b8a]/10 px-5 py-4">

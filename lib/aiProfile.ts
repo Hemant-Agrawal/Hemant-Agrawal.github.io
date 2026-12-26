@@ -25,6 +25,7 @@ export function profileMarkdown() {
 > ${SUMMARY}
 
 - Website: ${SITE_URL}/
+- Availability: ${PROFILE.availability}
 - Email: ${PROFILE.email}
 - LinkedIn: ${PROFILE.linkedin}
 - GitHub: ${PROFILE.github}
@@ -44,7 +45,7 @@ ${projects.join("\n\n")}
 
 ## In progress, not finished
 
-${list(BUILDING.map((b) => `${b.title}: ${b.note}`))}
+${list(BUILDING.map((b) => `${b.title} (${b.client}): ${b.note}`))}
 
 ## Skills
 
@@ -111,14 +112,14 @@ export function profileJson() {
       current_company: "KnackLabs (formerly CAW Studios)",
       location: "Hyderabad, India",
       bio: SUMMARY,
-      availability: `Email ${PROFILE.email} to ask`,
+      availability: `${PROFILE.availability}. Email ${PROFILE.email}`,
       preferred_stack: ["TypeScript", "Next.js", "React", "Node.js", "Python", "Claude", "MCP", "n8n"],
       links: { website: SITE_URL, email: PROFILE.email, linkedin: PROFILE.linkedin, github: PROFILE.github, resume: `${SITE_URL}${PROFILE.resume}` },
     },
     experience: JOURNEY.filter((j) => j.kind === "work").map((j) => ({ role: j.title, company: j.org, dates: j.when, description: j.summary, achievements: j.points ?? [] })),
     projects: [
       ...PROJECTS.map((p) => ({ name: p.title, type: p.kind, status: "delivered", summary: p.headline, problem_solved: p.problem, solution: p.solution, tech_stack: p.stack, outcome: p.outcome, links: { case_study: `${SITE_URL}/projects/${p.slug}/`, live: p.live?.href, github: p.source } })),
-      ...BUILDING.map((b) => ({ name: b.title, status: "in progress", summary: b.note })),
+      ...BUILDING.map((b) => ({ name: b.title, type: b.client, status: "in progress", summary: b.note })),
     ],
     skills: DOMAINS.map((d) => ({ category: d.title, skills: d.skills, evidence: d.proof })),
     education: JOURNEY.filter((j) => j.kind === "education").map((j) => ({ degree: j.title, institution: j.org, dates: j.when })),

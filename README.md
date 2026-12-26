@@ -69,7 +69,8 @@ I build **front-end heavy, full-stack products** end-to-end — UI, API, databas
 | Case | What | Stack |
 |------|------|-------|
 | **Fixcraft migration** | React → Next.js + PWA, GitLab CI on GCP | Next.js, Tailwind, Service Workers, GitLab, GCP |
-| **WhatsApp patient onboarding** | Client automation for Dt. Sweta Agrawal; 50% less time maintaining records | n8n, Meta API |
+| **Travel back office assistant** | KnackLabs client project; an AI assistant chat that helps booking staff fill in long forms | MCP, tool calling |
+| **WhatsApp patient onboarding** | Client automation for Dt. Sweta Agrawal; patients share their details in a chat and the record is filled in for them | n8n, Meta API |
 | **Homelab agent stack** | Multi-step agent workflows, custom MCP tools | Claude, MCP, n8n, Docker, Portainer |
 | **Storybook + Jest** | Isolated UI components, regression-gated CI | Storybook, Jest, RTL |
 | **Django Admin back-office** | Internal ops portal + 2nd React → Next migration | Django Admin, Python, Next.js, Tailwind |

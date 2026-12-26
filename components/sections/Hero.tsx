@@ -1,11 +1,12 @@
 import { AiButton } from "@/components/AiButton";
 import { QuickContact } from "@/components/contact/QuickContact";
 import { YearsCount } from "@/components/YearsCount";
+import { PROFILE } from "@/lib/content";
 import { SceneMount } from "@/components/three/SceneMount";
 
 const PROOF = [
   { value: <><YearsCount /> years</>, label: "shipping production software" },
-  { value: "50% less", label: "record-keeping time for a dietitian's practice" },
+  { value: "WhatsApp intake", label: "built for a dietitian's practice" },
   { value: "Emerging Leader", label: "at KnackLabs, Q2 2026" },
 ];
 
@@ -22,7 +23,7 @@ export function Hero() {
             AI agents and automation that take work off your team.
           </h1>
           <p className="rise mt-7 max-w-[45ch] lg:max-w-[35ch] xl:max-w-[45ch] text-lg text-soft" style={delay(0.12)}>
-            I&apos;m Hemant Agrawal, an SDE 3 at KnackLabs working mostly as a forward deployed engineer. Tell me what slows your business down, and I will build what fixes it.
+            I&apos;m Hemant Agrawal, SDE 3 and forward deployed engineer at KnackLabs. I sit with a team, find what slows it down and build what fixes it. <strong className="font-semibold text-text">{PROFILE.availability}.</strong>
           </p>
           <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.22)}>
             <div className="w-full max-w-[30rem] lg:max-w-[25rem] xl:max-w-[30rem]"><QuickContact compact /></div>

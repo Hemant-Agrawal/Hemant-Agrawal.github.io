@@ -9,6 +9,7 @@ import { TABS } from "@/lib/tabs";
 import { withBase } from "@/lib/withBase";
 import { ContactButton } from "@/components/contact/ContactDialog";
 import { ThemeButton, ThemeChoices } from "@/components/ThemeToggle";
+import { playIcon } from "@/components/motion/IconMotion";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 
 const ICONS: Record<string, LucideIcon> = { work: LayoutGrid, services: Sparkles, fde: Route, journey: Briefcase, contact: Mail };
@@ -39,6 +40,9 @@ export function Nav() {
   const active = pathname === "/" ? TABS.findIndex((t) => t.id === section) : TABS.findIndex((t) => t.pages?.some((p) => pathname.startsWith(p)));
   const current = (i: number) => (i !== active ? undefined : pathname === "/" ? "location" : "true");
 
+  const rail = useRef<HTMLUListElement>(null);
+  useEffect(() => { playIcon(rail.current?.querySelector("[aria-current] svg")); }, [active]);
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-text focus:px-4 focus:py-2 focus:text-ink">
@@ -46,12 +50,12 @@ export function Nav() {
       </a>
 
       <nav aria-label="Main" className="rail glass hidden lg:flex">
-        <ul className="relative">
-          <li aria-hidden="true" className="rail-glow" style={{ transform: `translateY(${Math.max(active, 0) * 2.75}rem)`, opacity: active < 0 ? 0 : 1 }} />
+        <ul ref={rail} className="relative">
+          <li aria-hidden="true" className="rail-glow" style={{ transform: `translateY(${Math.max(active, 0) * 2.75}rem)`, opacity: active < 0 ? 0 : 1 }}><span key={active} /></li>
           {TABS.map((t, i) => {
             const Icon = ICONS[t.id];
             return (
-              <li key={t.id}>
+              <li key={t.id} style={{ "--i": i } as React.CSSProperties}>
                 <Link href={`/#${t.id}`} aria-label={t.id === "home" ? "HA, Home" : t.label} aria-current={current(i)} className="rail-item">
                   {Icon ? <Icon aria-hidden="true" strokeWidth={1.7} className="size-5" /> : <span aria-hidden="true" className="font-display text-[0.95rem] font-semibold">HA</span>}
                   <span aria-hidden="true" className="rail-tip">{t.label}</span>
@@ -61,15 +65,15 @@ export function Nav() {
           })}
         </ul>
         <ul className="rail-links">
-          {LINKS.map((l) => (
-            <li key={l.label}>
+          {LINKS.map((l, i) => (
+            <li key={l.label} style={{ "--i": TABS.length + i } as React.CSSProperties}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} className="rail-item">
                 <l.icon aria-hidden="true" className="size-[1.1rem]" />
                 <span aria-hidden="true" className="rail-tip">{l.label}</span>
               </a>
             </li>
           ))}
-          <li><ThemeButton /></li>
+          <li style={{ "--i": TABS.length + LINKS.length } as React.CSSProperties}><ThemeButton /></li>
         </ul>
       </nav>
 
@@ -78,12 +82,12 @@ export function Nav() {
           <Link href="/#home" className="font-display text-[1.05rem] font-semibold tracking-tight">Hemant Agrawal</Link>
           <div className="flex items-center gap-2">
             <ContactButton className="min-h-11 rounded-full bg-text px-4 text-[0.9rem] font-semibold text-ink">Get in touch</ContactButton>
-            <button type="button" aria-label="Open menu" onClick={() => dialog.current?.showModal()} className="-mr-2 grid size-11 place-items-center">
+            <button type="button" aria-label="Open menu" onClick={() => { dialog.current?.showModal(); dialog.current?.querySelectorAll("nav svg.lucide").forEach(playIcon); }} className="-mr-2 grid size-11 place-items-center">
               <Menu className="size-6" />
             </button>
           </div>
         </div>
-        <dialog ref={dialog} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none bg-ink text-text backdrop:bg-ink">
+        <dialog ref={dialog} aria-label="Menu" className="menu m-0 h-dvh max-h-none w-full max-w-none bg-ink text-text backdrop:bg-ink">
           <div className="wrap flex h-16 items-center justify-end">
             <button type="button" aria-label="Close menu" onClick={() => dialog.current?.close()} className="-mr-2 grid size-11 place-items-center"><X className="size-6" /></button>
           </div>
@@ -91,7 +95,7 @@ export function Nav() {
             {TABS.map((t, i) => {
               const Icon = ICONS[t.id];
               return (
-                <Link key={t.id} href={`/#${t.id}`} aria-current={current(i)} onClick={() => dialog.current?.close()} className="flex items-center gap-4 border-b border-line py-3 font-display text-[1.45rem] font-semibold tracking-tight aria-[current]:text-accent">
+                <Link key={t.id} href={`/#${t.id}`} aria-current={current(i)} style={{ "--i": i } as React.CSSProperties} onClick={() => dialog.current?.close()} className="flex items-center gap-4 border-b border-line py-3 font-display text-[1.45rem] font-semibold tracking-tight aria-[current]:text-accent">
                   {Icon ? <Icon aria-hidden="true" strokeWidth={1.7} className="size-6" /> : <span aria-hidden="true" className="w-6 text-center text-base">HA</span>}{t.label}
                 </Link>
               );
