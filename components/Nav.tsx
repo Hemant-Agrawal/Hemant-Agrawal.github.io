@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Briefcase, FileText, LayoutGrid, Mail, Menu, Route, Sparkles, X, type LucideIcon } from "lucide-react";
+import { Briefcase, FileText, LayoutGrid, Mail, Menu, Route, Send, Sparkles, X, type LucideIcon } from "lucide-react";
 import { PROFILE } from "@/lib/content";
 import { TABS } from "@/lib/tabs";
 import { withBase } from "@/lib/withBase";
@@ -12,12 +12,13 @@ import { ThemeButton, ThemeChoices } from "@/components/ThemeToggle";
 import { playIcon } from "@/components/motion/IconMotion";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 
-const ICONS: Record<string, LucideIcon> = { work: LayoutGrid, services: Sparkles, fde: Route, journey: Briefcase, contact: Mail };
+const ICONS: Record<string, LucideIcon> = { work: LayoutGrid, services: Sparkles, fde: Route, journey: Briefcase, contact: Send };
 
 const LINKS = [
   { label: "Resume", href: withBase(PROFILE.resume), icon: FileText },
-  { label: "LinkedIn", href: PROFILE.linkedin, icon: LinkedInIcon },
+  { label: "Email", href: `mailto:${PROFILE.email}`, icon: Mail },
   { label: "GitHub", href: PROFILE.github, icon: GitHubIcon },
+  { label: "LinkedIn", href: PROFILE.linkedin, icon: LinkedInIcon },
 ];
 
 export function Nav() {
@@ -58,22 +59,25 @@ export function Nav() {
               <li key={t.id} style={{ "--i": i } as React.CSSProperties}>
                 <Link href={`/#${t.id}`} aria-label={t.id === "home" ? "HA, Home" : t.label} aria-current={current(i)} className="rail-item">
                   {Icon ? <Icon aria-hidden="true" strokeWidth={1.7} className="size-5" /> : <span aria-hidden="true" className="font-display text-[0.95rem] font-semibold">HA</span>}
-                  <span aria-hidden="true" className="rail-tip">{t.label}</span>
+                  {t.id !== "contact" && <span aria-hidden="true" className="rail-tip">{t.label}</span>}
                 </Link>
+                {t.id === "contact" && (
+                  <div className="rail-menu">
+                    <div className="rail-menu-card">
+                      {LINKS.map((l, n) => (
+                        <a key={l.label} href={l.href} {...(l.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} style={{ "--n": n } as React.CSSProperties}>
+                          <l.icon aria-hidden="true" className="size-[1.15rem]" />{l.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </li>
             );
           })}
         </ul>
         <ul className="rail-links">
-          {LINKS.map((l, i) => (
-            <li key={l.label} style={{ "--i": TABS.length + i } as React.CSSProperties}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} className="rail-item">
-                <l.icon aria-hidden="true" className="size-[1.1rem]" />
-                <span aria-hidden="true" className="rail-tip">{l.label}</span>
-              </a>
-            </li>
-          ))}
-          <li style={{ "--i": TABS.length + LINKS.length } as React.CSSProperties}><ThemeButton /></li>
+          <li style={{ "--i": TABS.length } as React.CSSProperties}><ThemeButton /></li>
         </ul>
       </nav>
 

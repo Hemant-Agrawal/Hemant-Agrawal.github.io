@@ -209,7 +209,21 @@
     .rail li:hover + li > .rail-item > :first-child, .rail li:has(+ li:hover) > .rail-item > :first-child { transform: scale(1.14); }
     .rail-item:hover .rail-tip { opacity: 1; translate: 0 -50%; }
   }
-  @media (height < 36rem) { .rail-links { display: none; } }
+  /* Opens beside the contact icon. The left padding bridges the gap, so the pointer can cross it. */
+  .rail li { position: relative; }
+  .rail li.rail-glow { position: absolute; }
+  .rail-menu { position: absolute; left: 100%; top: 50%; translate: 0 -50%; padding-left: 0.9rem; visibility: hidden; transition: visibility 0s 160ms; }
+  .rail-menu-card {
+    display: grid; min-width: 11rem; padding: 0.4rem; border-radius: 20px; border: 1px solid var(--color-line); background: var(--color-raised);
+    box-shadow: 0 24px 50px -24px light-dark(rgb(30 41 90 / 0.4), #000);
+    opacity: 0; transform: translateX(-10px) scale(0.94); transform-origin: 0 50%; transition: opacity 160ms, transform 260ms var(--ease-out-soft);
+  }
+  .rail-menu a { display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; padding-inline: 0.9rem; border-radius: 14px; font-size: 0.95rem; font-weight: 600; color: var(--color-soft); transition: color 160ms, background 160ms; }
+  .rail-menu a:is(:hover, :focus-visible) { color: var(--color-text); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu { visibility: visible; transition-delay: 0s; }
+  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu > .rail-menu-card { opacity: 1; transform: none; }
+  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu a { animation: rail-item-in 380ms var(--ease-out-soft) both; animation-delay: calc(var(--n) * 45ms); }
+  @media (height < 26rem) { .rail-links { display: none; } }
 
   .why:not([hidden]) li { animation: rise 520ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 70ms); }
   .menu[open] nav > a { animation: rise 520ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 6) * 45ms); }
