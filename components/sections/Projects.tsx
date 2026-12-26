@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, AudioLines, ChartCandlestick } from "lucide-react";
-import { ARCHIVE, BUILDING, PROJECTS, type Project } from "@/lib/content";
-import { Live } from "@/components/motion/Live";
+import { ArrowUpRight } from "lucide-react";
+import { ARCHIVE, PROJECTS, type Project } from "@/lib/content";
 import { SectionHeading } from "@/components/motion/SectionHeading";
 import { Tilt } from "@/components/motion/Tilt";
 import { GitHubIcon } from "@/components/BrandIcons";
+import { InProgress } from "./InProgress";
 import { ProjectVisual } from "./ProjectVisual";
-
-const BUILD_ICON = { power: ChartCandlestick, voice: AudioLines } as Record<string, typeof AudioLines>;
 
 export function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -46,37 +44,6 @@ function ProjectCard({ project, flip }: { project: Project; flip: boolean }) {
         </div>
       </article>
     </Tilt>
-  );
-}
-
-function InProgress() {
-  return (
-    <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      {BUILDING.map((b) => {
-        const Icon = BUILD_ICON[b.id];
-        return (
-          <li key={b.id} className="glass flex flex-col rounded-[26px] p-6 sm:p-9">
-            <div className="flex items-center justify-between gap-4">
-              <Icon aria-hidden="true" strokeWidth={1.5} className="size-10 text-gold" />
-              <span className="rounded-full border border-gold/60 px-3.5 py-1 text-[0.88rem] font-semibold text-gold">In progress</span>
-            </div>
-            <h2 className="mt-7 text-[clamp(1.5rem,2.4vw,2rem)]">{b.title}</h2>
-            <p className="mb-8 mt-3 max-w-[46ch] text-lg text-soft">{b.note}</p>
-            <Live className="mt-auto">
-              <ol aria-label={`Planned flow for ${b.title}`} className="flex flex-col sm:flex-row sm:items-center">
-                {b.flow.map((f, i) => (
-                  <li key={f} className={`flex flex-col sm:flex-row sm:items-center ${i ? "sm:grow" : ""}`}>
-                    {i > 0 && <span aria-hidden="true" className="wire wire-y ml-6 h-4 w-0.5 sm:hidden" />}
-                    {i > 0 && <span aria-hidden="true" className="wire hidden h-0.5 min-w-4 grow sm:block" style={{ "--d": `${i * 0.5}s` } as React.CSSProperties} />}
-                    <span className="rounded-xl border border-text/15 bg-ink/65 px-3.5 py-2.5 text-[0.92rem] font-semibold">{f}</span>
-                  </li>
-                ))}
-              </ol>
-            </Live>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 

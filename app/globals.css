@@ -66,9 +66,9 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
   h1, h2 { letter-spacing: -0.035em; line-height: 1.06; font-weight: 600; }
-  h3 { letter-spacing: -0.02em; line-height: 1.2; font-weight: 600; }
+  h3, h4 { letter-spacing: -0.02em; line-height: 1.2; font-weight: 600; }
   p { text-wrap: pretty; }
   button, summary, label { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
@@ -181,13 +181,19 @@
     border-radius: 999px; color: var(--color-muted); transition: color 200ms;
   }
   .rail-item[aria-current] { color: var(--color-ink); }
-  .rail-item svg { transition: transform 260ms var(--ease-out-soft); }
+  .rail-item > :first-child { transition: transform 260ms var(--ease-out-soft); }
   .rail-glow {
     position: absolute; inset: 0 0 auto; height: 2.75rem; border-radius: 999px;
-    background: linear-gradient(140deg, light-dark(#4c6bf2, #c3d0ff), var(--color-accent));
-    box-shadow: 0 0 26px -2px color-mix(in srgb, var(--color-accent) 60%, transparent);
     transition: transform 560ms cubic-bezier(0.34, 1.35, 0.5, 1), opacity 200ms;
   }
+  /* Stretches while it travels, then settles back into a circle. Remounted on every change. */
+  .rail-glow > span {
+    display: block; height: 100%; border-radius: inherit; animation: rail-stretch 560ms var(--ease-out-soft);
+    background: linear-gradient(140deg, light-dark(#4c6bf2, #c3d0ff), var(--color-accent));
+    box-shadow: 0 0 26px -2px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+  .rail { animation: rail-in 700ms var(--ease-out-soft) both; }
+  .rail li:not(.rail-glow) { animation: rail-item-in 620ms cubic-bezier(0.34, 1.45, 0.5, 1) both; animation-delay: calc(160ms + var(--i, 0) * 55ms); }
   .rail-links { margin-top: 0.375rem; padding-top: 0.375rem; border-top: 1px solid var(--color-line); }
   .rail-tip {
     position: absolute; left: calc(100% + 0.9rem); top: 50%; translate: -6px -50%; opacity: 0; pointer-events: none;
@@ -198,13 +204,70 @@
   .rail-item:focus-visible .rail-tip { opacity: 1; translate: 0 -50%; }
   @media (hover: hover) {
     .rail-item:not([aria-current]):hover { color: var(--color-text); }
-    .rail-item:hover svg { transform: scale(1.14); }
+    /* Like a dock: the icon under the pointer grows most, its neighbours a little. */
+    .rail li:hover > .rail-item > :first-child { transform: scale(1.32); }
+    .rail li:hover + li > .rail-item > :first-child, .rail li:has(+ li:hover) > .rail-item > :first-child { transform: scale(1.14); }
     .rail-item:hover .rail-tip { opacity: 1; translate: 0 -50%; }
   }
   @media (height < 36rem) { .rail-links { display: none; } }
 
+  .why:not([hidden]) li { animation: rise 520ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .menu[open] nav > a { animation: rise 520ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 6) * 45ms); }
+
+  .card-cta .lucide-arrow-right { transition: transform 260ms var(--ease-out-soft); }
+  .card-cta:hover .lucide-arrow-right { transform: translateX(5px); }
+  .pulse-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; }
+  .is-live .pulse-dot { animation: pulse-dot 2s ease-out infinite; }
+
   .rise { animation: rise 900ms var(--ease-out-soft) both; animation-delay: var(--d, 0s); }
 }
+
+/* Outside the layers so it wins over the glass utility. */
+.building.glass { position: relative; border-color: color-mix(in srgb,var(--color-gold) 38%,transparent); background-image: radial-gradient(90% 80% at 0% 0%, color-mix(in srgb,var(--color-gold) 18%,transparent), transparent 65%), linear-gradient(180deg, light-dark(rgb(255 255 255 / 0.92), rgb(28 31 39 / 0.8)), light-dark(rgb(255 255 255 / 0.74), rgb(19 21 27 / 0.66))); }
+
+/* Icon motion. IconMotion adds .play; each icon then acts out what it stands for.
+   Icons without a rule of their own redraw their lines. */
+.play.lucide > * { transform-box: fill-box; transform-origin: center; }
+.play.lucide > * { stroke-dasharray: 70; animation: draw 800ms var(--ease-out-soft) backwards; }
+.play:is(.lucide-layout-grid, .lucide-sparkles, .lucide-briefcase, .lucide-mail, .lucide-bot, .lucide-layout-template, .lucide-handshake, .lucide-sun, .lucide-moon, .lucide-audio-lines) > * { stroke-dasharray: none; animation: none; }
+.play.lucide-layout-grid > * { animation: ico-pop 460ms cubic-bezier(0.34, 1.6, 0.5, 1) backwards; }
+.play.lucide-layout-grid > :nth-child(2) { animation-delay: 70ms; }
+.play.lucide-layout-grid > :nth-child(3) { animation-delay: 140ms; }
+.play.lucide-layout-grid > :nth-child(4) { animation-delay: 210ms; }
+.play.lucide-sparkles > :first-child { animation: ico-twinkle 760ms var(--ease-out-soft); }
+.play.lucide-sparkles > :not(:first-child) { animation: ico-pop 420ms 300ms cubic-bezier(0.34, 1.6, 0.5, 1) backwards; }
+.play:is(.lucide-route, .lucide-workflow) > :is(circle, rect) { stroke-dasharray: none; animation: ico-pop 420ms cubic-bezier(0.34, 1.6, 0.5, 1) backwards; }
+.play.lucide-route > :nth-child(2), .play.lucide-workflow > :nth-child(3) { animation-delay: 420ms; }
+.play.lucide-briefcase { animation: ico-swing 620ms ease-in-out; transform-origin: 50% 10%; }
+.play.lucide-mail > :first-child { transform-origin: top; animation: ico-flap 620ms var(--ease-out-soft); }
+.play.lucide-file-text > :nth-child(4) { animation-delay: 120ms; }
+.play.lucide-file-text > :nth-child(5) { animation-delay: 240ms; }
+.play.lucide-bot > :nth-child(n + 5) { animation: ico-blink 900ms ease-in-out; }
+.play.lucide-bot > :first-child { transform-origin: bottom; animation: ico-swing 700ms ease-in-out; }
+.play.lucide-layout-template > :nth-child(1) { animation: ico-from-top 480ms var(--ease-out-soft) backwards; }
+.play.lucide-layout-template > :nth-child(2) { animation: ico-from-left 480ms 110ms var(--ease-out-soft) backwards; }
+.play.lucide-layout-template > :nth-child(3) { animation: ico-from-right 480ms 200ms var(--ease-out-soft) backwards; }
+.play.lucide-handshake { animation: ico-shake 720ms ease-in-out; }
+.play.lucide-sun { animation: ico-turn 700ms var(--ease-out-soft); }
+.play.lucide-moon, .play.brand-icon { animation: ico-swing 620ms ease-in-out; }
+.is-live .lucide.lucide-audio-lines > * { transform-box: fill-box; transform-origin: center; animation: ico-voice 1.5s ease-in-out infinite; }
+.is-live .lucide.lucide-audio-lines > :nth-child(even) { animation-delay: -0.55s; }
+.is-live .lucide.lucide-audio-lines > :nth-child(3n) { animation-delay: -1s; }
+@keyframes ico-pop { from { transform: scale(0.2); opacity: 0; } }
+@keyframes ico-twinkle { 0% { transform: scale(0.35) rotate(-70deg); } 65% { transform: scale(1.12) rotate(8deg); } }
+@keyframes ico-swing { 25% { rotate: -13deg; } 60% { rotate: 9deg; } 82% { rotate: -4deg; } }
+@keyframes ico-flap { 40% { transform: scaleY(-0.55); } }
+@keyframes ico-blink { 0%, 22%, 44%, 100% { transform: none; } 11%, 33% { transform: scaleY(0.08); } }
+@keyframes ico-from-top { from { transform: translateY(-7px); opacity: 0; } }
+@keyframes ico-from-left { from { transform: translateX(-7px); opacity: 0; } }
+@keyframes ico-from-right { from { transform: translateX(7px); opacity: 0; } }
+@keyframes ico-shake { 20%, 60% { translate: 0 -2.5px; } 40%, 80% { translate: 0 2px; } }
+@keyframes ico-turn { from { rotate: -120deg; scale: 0.6; } }
+@keyframes ico-voice { 50% { transform: scaleY(0.4); } }
+@keyframes pulse-dot { from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 65%, transparent); } to { box-shadow: 0 0 0 0.6rem transparent; } }
+@keyframes rail-in { from { opacity: 0; transform: translateX(-3rem); } }
+@keyframes rail-item-in { from { opacity: 0; transform: translateX(-1rem) scale(0.4); } }
+@keyframes rail-stretch { 30% { transform: scale(0.74, 1.5); } 70% { transform: scale(1.08, 0.92); } }
 
 @keyframes wire-x { to { background-position: 160% 0; } }
 @keyframes wire-y { to { background-position: 0 160%; } }

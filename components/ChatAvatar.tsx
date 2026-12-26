@@ -179,6 +179,15 @@ export function ChatAvatar() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // The teaser would cover the text of whatever section comes next, so it leaves on scroll.
+  useEffect(() => {
+    if (!showTeaser) return;
+    const hide = () => { if (window.scrollY > 120) setShowTeaser(false); };
+    hide();
+    window.addEventListener("scroll", hide, { passive: true });
+    return () => window.removeEventListener("scroll", hide);
+  }, [showTeaser]);
+
   const dismissTeaser = useCallback((persist: boolean) => {
     setShowTeaser(false);
     if (persist) {

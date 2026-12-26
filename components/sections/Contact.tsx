@@ -22,7 +22,7 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div>
           <SectionHeading as={as} title="Tell me what to fix." />
-          <p className="mt-4 max-w-[46ch] text-lg text-soft">Leave your email and I will reach out, usually within 48 hours.</p>
+          <p className="mt-4 max-w-[46ch] text-lg text-soft">{PROFILE.availability}. Leave your email and I will reach out, usually within 48 hours.</p>
           <div className="glass mt-8 rounded-[26px] p-5 sm:p-7"><QuickContact /></div>
           <ul className="mt-6 flex flex-wrap gap-2">
             {CHANNELS.map((c) => (

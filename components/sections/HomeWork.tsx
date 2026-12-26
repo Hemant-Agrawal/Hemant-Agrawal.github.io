@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BUILDING, PROJECTS } from "@/lib/content";
+import { PROJECTS } from "@/lib/content";
 import { SectionHeading } from "@/components/motion/SectionHeading";
 import { Live } from "@/components/motion/Live";
+import { InProgress } from "./InProgress";
 import { Flow } from "./ProjectVisual";
 
 const find = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
-const lead = find("whatsapp-patient-onboarding");
+const lead = find("travel-back-office-assistant");
+/** The same flow as the case study, without tool names. */
+const PLAIN_FLOW = ["Staff ask in plain words", "Assistant works out the details", "It uses the back office tools", "The long form is filled in"].map((name) => ({ name, note: "" }));
 const SIDE = [
-  { project: find("whoami-mcp"), result: "Published on npm. Works with Claude, Cursor and VS Code." },
-  { project: find("finance-tracker"), result: "40% less manual tracking. Live with public source." },
+  { project: find("whatsapp-patient-onboarding"), result: "Built with n8n for Dt. Sweta Agrawal, a dietitian and my cousin. Answers land in one record, so nobody copies them by hand." },
+  { project: find("finance-tracker"), result: "You approve every entry before it counts. Live, with public source." },
 ];
 const DEEPER = [
   { href: "/projects", label: "All projects" },
@@ -25,13 +28,11 @@ export function HomeWork() {
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           <Link href={`/projects/${lead.slug}`} className="card-link glass grid gap-7 rounded-[26px] p-6 sm:p-8 md:grid-cols-2 md:items-center">
             <div>
-              <p className="font-display text-[clamp(3rem,6vw,4.6rem)] font-semibold leading-none tracking-[-0.05em] text-accent">50%</p>
-              <p className="mt-2 text-lg">less time maintaining patient records</p>
-              <h3 className="mt-7 text-2xl">{lead.title}</h3>
-              <p className="mt-2 text-muted">For Dt. Sweta Agrawal. Patients share their details on WhatsApp, and each diet plan starts from complete information.</p>
+              <h3 className="text-[clamp(1.7rem,2.7vw,2.3rem)] !leading-[1.12]">Staff ask in a chat. The long forms fill themselves in.</h3>
+              <p className="mt-4 text-soft">A KnackLabs client project for a travel company. I started this AI assistant inside the back office its booking staff already use, and took it forward with teammates. The same work now goes faster and more precisely.</p>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold">See how it works<ArrowRight aria-hidden="true" className="size-4" /></span>
             </div>
-            <Live className="hidden md:block"><Flow project={lead} brief /></Live>
+            <Live className="hidden md:block"><Flow project={{ ...lead, flow: PLAIN_FLOW }} brief /></Live>
           </Link>
           <div className="grid gap-5">
             {SIDE.map(({ project: p, result }) => (
@@ -44,8 +45,9 @@ export function HomeWork() {
             ))}
           </div>
         </div>
-        <div className="mt-7 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <p className="max-w-[58ch] text-muted"><span className="font-semibold text-gold">Building now:</span> {BUILDING.map((b) => b.title).join(" and ").toLowerCase()}.</p>
+        <h3 className="mb-6 mt-14 text-[clamp(1.5rem,2.4vw,2rem)]">On my desk right now</h3>
+        <InProgress as="h4" />
+        <div className="mt-7">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">{DEEPER.map((d) => <li key={d.href}><Link href={d.href} className="text-link inline-flex min-h-11 items-center">{d.label}</Link></li>)}</ul>
         </div>
       </div>

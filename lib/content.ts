@@ -17,6 +17,8 @@ export const PROFILE = {
   whatsapp: "https://wa.me/918755988217",
   phone: "+918755988217",
   phoneLabel: "+91 87559 88217",
+  /** Confirmed by me, December 2026. */
+  availability: "Open to freelance projects and full-time roles",
   resume: "/assets/Hemant-Agrawal-Resume.pdf",
 };
 
@@ -110,7 +112,7 @@ export const DOMAINS: Domain[] = [
     id: "agents",
     title: "AI Agents & Multi-Agent Systems",
     skills: ["Agent Orchestration", "Multi-Step Agent Workflows", "Model Context Protocol (MCP)", "Custom MCP Servers", "Tool Calling", "Human-in-the-Loop Systems", "LangChain", "LangGraph"],
-    proof: "Used in whoami-mcp on npm. Recently learned: LangChain and LangGraph",
+    proof: "Used in a client's back office assistant and in whoami-mcp on npm. Recently learned: LangChain and LangGraph",
   },
   {
     id: "automation",
@@ -155,6 +157,27 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "travel-back-office-assistant",
+    title: "Travel back office assistant",
+    kind: "KnackLabs client project",
+    headline: "Staff ask in a chat, and the assistant fills in the long forms.",
+    flow: [
+      { name: "Booking staff", note: "Ask in plain words" },
+      { name: "AI assistant", note: "Chat inside the back office" },
+      { name: "MCP tools", note: "Connect it to the system" },
+      { name: "Back office", note: "Forms and details filled in" },
+    ],
+    problem:
+      "In this client's market, hotel booking depends on people: someone who listens to the traveller, suggests a hotel and books it. That takes most of the company's investment, and the staff doing it also lose time to long forms in the back office.",
+    solution:
+      "An AI assistant chat inside the back office the team already uses. Staff say what they need, and the assistant helps fill in the long forms and booking details. I started the project and took it forward with teammates.",
+    architecture:
+      "The assistant chat sits inside the existing back office. The Model Context Protocol (MCP) gives it a defined set of tools for working with that system, instead of a separate app that staff would have to copy data into.",
+    ai: "A language model turns a plain request into the details a form needs, and works with the back office through MCP tools. A voice agent that talks to guests and handles hotel bookings is being built for the same client. I started that one too.",
+    stack: ["MCP", "AI assistant", "Tool calling"],
+    outcome: "Staff do the same back office work faster and more precisely, because the assistant handles the long forms. The aim is to help more travellers without growing the team at the same rate. The code belongs to the client, so it is private.",
+  },
+  {
     slug: "whatsapp-patient-onboarding",
     title: "WhatsApp patient onboarding",
     kind: "Client automation for Dt. Sweta Agrawal",
@@ -169,13 +192,13 @@ export const PROJECTS: Project[] = [
     problem:
       "Before a diet plan can be written, a dietitian needs the same set of details from every patient. Collecting them by hand and keeping the records up to date took time away from the actual planning.",
     solution:
-      "A simple WhatsApp automation, customised for the practice, that onboards each patient by asking for the required details and saving them in one place.",
+      "A simple WhatsApp automation, customised for the practice, that onboards each patient by asking for the required details and saving them in one place. Dt. Sweta Agrawal is my cousin.",
     architecture:
       "The Meta API connects WhatsApp to an n8n workflow. The workflow guides the patient through onboarding, collects the required details and organises them into a record used to prepare the diet plan.",
     ai: null,
     aiNote: "This is an automation-first project. Its value comes from collecting complete, structured information, which gives each diet plan a more accurate starting point.",
     stack: ["n8n", "Meta API", "WhatsApp"],
-    outcome: "Cut the time spent maintaining records by 50% and made diet plans more accurate, because they start from the information each patient provided.",
+    outcome: "Patient details arrive complete and in one place instead of being collected by hand. Less time goes into keeping records, and each diet plan starts from what the patient shared.",
   },
   {
     slug: "whoami-mcp",
@@ -315,19 +338,21 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** Work in progress. No outcomes until there are some. */
+/** Work in progress. No outcomes until there are some. Clients are described, not named, until they agree. */
 export const BUILDING = [
   {
     id: "power",
     title: "Power trading analysis agents",
-    note: "Agents that scrape power trading information from the web and automate the analysis.",
+    client: "Freelance client project",
+    note: "Agents that scrape power trading information from the web and automate the analysis, including a battery index analyzer.",
     flow: ["Web sources", "Scraping agents", "Automated analysis"],
   },
   {
     id: "voice",
     title: "Hotel booking voice agent",
-    note: "A voice agent that handles hotel bookings through conversation.",
-    flow: ["Guest speaks", "Voice agent", "Hotel booking"],
+    client: "KnackLabs client project, for a travel company",
+    note: "Booking a hotel often takes a person who listens, suggests and books. This agent is being built to hold that conversation, so one team can help many more guests. I started it and am taking it forward with teammates.",
+    flow: ["Listens", "Suggests a hotel", "Books it"],
   },
 ];
 
@@ -349,10 +374,10 @@ export type Milestone = {
 export const JOURNEY: Milestone[] = [
   {
     when: "Now",
-    title: "Learning and building with AI agents",
-    org: "Independent work",
+    title: "Building AI agents for clients",
+    org: "KnackLabs and freelance",
     kind: "milestone",
-    summary: "Learned LangChain and LangGraph. Currently building agents for power trading analysis and a voice agent for hotel bookings.",
+    summary: "Learned LangChain and LangGraph. Started an MCP-connected AI assistant for a travel client's back office, now in use and taken forward with teammates. Currently building a hotel booking voice agent for the same KnackLabs client, and power trading analysis agents for a freelance client.",
   },
   {
     when: "Q2 2026",

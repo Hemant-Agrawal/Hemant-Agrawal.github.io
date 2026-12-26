@@ -16,7 +16,7 @@ export function ThemeButton() {
   const now = ORDER[i], next = ORDER[(i + 1) % ORDER.length];
   return (
     <button type="button" onClick={() => setTheme(next.id)} aria-label={`Theme: ${now.label}. Switch to ${next.label}`} className="rail-item">
-      <now.icon aria-hidden="true" className="size-[1.1rem]" />
+      <now.icon key={now.id} aria-hidden="true" className="play size-[1.1rem]" />
       <span aria-hidden="true" className="rail-tip">Theme: {now.label}</span>
     </button>
   );
