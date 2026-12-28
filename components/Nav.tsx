@@ -21,6 +21,18 @@ const LINKS = [
   { label: "LinkedIn", href: PROFILE.linkedin, icon: LinkedInIcon },
 ];
 
+function ConnectLinks() {
+  return (
+    <div className="connect-row">
+      {LINKS.map((l, n) => (
+        <a key={l.label} href={l.href} {...(l.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} style={{ "--n": n } as React.CSSProperties}>
+          <l.icon aria-hidden="true" className="size-5" />{l.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function Nav() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -62,15 +74,7 @@ export function Nav() {
                   {t.id !== "contact" && <span aria-hidden="true" className="rail-tip">{t.label}</span>}
                 </Link>
                 {t.id === "contact" && (
-                  <div className="rail-menu">
-                    <div className="rail-menu-card">
-                      {LINKS.map((l, n) => (
-                        <a key={l.label} href={l.href} {...(l.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} style={{ "--n": n } as React.CSSProperties}>
-                          <l.icon aria-hidden="true" className="size-[1.15rem]" />{l.label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
+                  <div className="rail-menu"><ConnectLinks /></div>
                 )}
               </li>
             );
@@ -104,7 +108,7 @@ export function Nav() {
                 </Link>
               );
             })}
-            <a href={withBase(PROFILE.resume)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7 self-start">View resume</a>
+            <div className="mt-6"><ConnectLinks /></div>
             <div className="mt-6"><ThemeChoices /></div>
           </nav>
         </dialog>
