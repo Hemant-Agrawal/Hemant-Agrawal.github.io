@@ -9,7 +9,7 @@ const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-/** Only the email is required. Everything else is one tap or optional, and `compact` leaves it out. */
+/** Only the email is required. The message is optional, and `compact` leaves out the topics. */
 export function QuickContact({ topic: initial, autoFocus = false, compact = false }: { topic?: string; autoFocus?: boolean; compact?: boolean }) {
   const id = useId();
   const [topic, setTopic] = useState(initial ?? "");
@@ -24,9 +24,12 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
     const note = String(fd.get("note") ?? "").trim();
     // Hidden field that only bots fill in.
     if (fd.get("website")) return;
-    const subject = `Portfolio: ${topic || "wants to connect"}`;
+    // The template uses this as the From name, and Gmail rejects an address or punctuation there.
+    const sender = `${email.split("@")[0].replace(/[^a-z0-9]+/gi, " ").trim()} via portfolio`.trim();
+    const about = topic || "Wants to connect";
+    const subject = `Portfolio: ${about} (${email})`;
     // If sending fails, the email link opens with what they already wrote.
-    setMailto(`mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(note || "Hi Hemant, I would like to connect.")}`);
+    setMailto(`mailto:${PROFILE.email}?subject=${encodeURIComponent(`Portfolio: ${about}`)}&body=${encodeURIComponent(note || "Hi Hemant, I would like to connect.")}`);
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
       console.error("EmailJS env vars missing");
       setStatus("error");
@@ -38,13 +41,18 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          role: topic || "Hello",
-          from_name: email,
+          // The template lives in the EmailJS dashboard. `name`, `email` and `title` are its default field names, and
+          // the message repeats every detail, so the sender shows up whichever fields the template uses.
+          role: about,
+          title: about,
+          name: sender,
+          email,
+          from_name: sender,
           from_email: email,
           reply_to: email,
           company: "—",
           subject,
-          message: note || "No note added. They left their email so you can get in touch.",
+          message: [`From: ${email}`, `About: ${about}`, `Sent from: ${window.location.host}${window.location.pathname}`, "", note || "They did not write a message."].join("\n"),
         },
         { publicKey: PUBLIC_KEY },
       );
@@ -77,18 +85,19 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
       </fieldset>}
       <div className={`field ${compact ? "" : "mt-6"}`}>
         <label htmlFor={`${id}-email`} className={compact ? "sr-only" : ""}>Your email</label>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <input id={`${id}-email`} type="email" name="email" required autoComplete="email" placeholder={compact ? "Your email" : "you@company.com"} data-autofocus={autoFocus || undefined} />
-          <button type="submit" disabled={status === "sending"} className="btn btn-primary shrink-0 disabled:cursor-wait disabled:opacity-60">{status === "sending" ? "Sending…" : "Get in touch"}</button>
+        <input id={`${id}-email`} type="email" name="email" required autoComplete="email" placeholder={compact ? "Your email" : "you@company.com"} data-autofocus={autoFocus || undefined} />
+      </div>
+      <div className={`field ${compact ? "mt-3" : "mt-4"}`}>
+        <label htmlFor={`${id}-note`} className={compact ? "sr-only" : ""}>What do you need help with? (optional)</label>
+        <div className={`flex flex-col gap-3 ${compact ? "sm:flex-row" : ""}`}>
+          {compact
+            ? <input id={`${id}-note`} type="text" name="note" maxLength={1000} autoComplete="off" placeholder="What do you need? (optional)" />
+            : <textarea id={`${id}-note`} name="note" rows={3} maxLength={1000} placeholder="A line or two is enough: the task, the team, the deadline." />}
+          <button type="submit" disabled={status === "sending"} className={`btn btn-primary shrink-0 disabled:cursor-wait disabled:opacity-60 ${compact ? "" : "self-start"}`}>{status === "sending" ? "Sending…" : "Get in touch"}</button>
         </div>
       </div>
-      {!compact && <details className="field mt-4">
-        <summary className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-soft underline decoration-line underline-offset-4 hover:text-text">Add a note</summary>
-        <label htmlFor={`${id}-note`} className="sr-only">Note</label>
-        <textarea id={`${id}-note`} name="note" rows={3} placeholder="What are you trying to solve?" className="mt-2" />
-      </details>}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <p className="mt-3 text-[0.92rem] text-muted">{compact ? "I usually reply within 48 hours, and only use your email for that." : "Your email is all I need. I only use it to reply."}</p>
+      <p className="mt-3 text-[0.92rem] text-muted">{compact ? "I usually reply within 48 hours, and only use your email for that." : "Only your email is required. I only use it to reply."}</p>
       <div role="status">
         {status === "error" && (
           <p className="mt-4 rounded-xl border border-[#ff7b8a]/60 bg-[#ff7b8a]/10 px-5 py-4">
