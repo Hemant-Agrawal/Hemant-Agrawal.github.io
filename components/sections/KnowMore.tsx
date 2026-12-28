@@ -19,7 +19,7 @@ export function ConnectCta() {
             <p className="mt-4 max-w-[48ch] text-lg text-soft">Leave your email and I will reach out. It takes ten seconds.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ContactButton>Get in touch</ContactButton>
+            <ContactButton source="Bottom of page - Get in touch">Get in touch</ContactButton>
             <AiButton />
           </div>
         </div>

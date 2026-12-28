@@ -9,8 +9,8 @@ const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-/** Only the email is required. The message is optional, and `compact` leaves out the topics. */
-export function QuickContact({ topic: initial, autoFocus = false, compact = false }: { topic?: string; autoFocus?: boolean; compact?: boolean }) {
+/** Only the email is required. The message is optional, and `compact` leaves out the topics. `source` tells me which button worked. */
+export function QuickContact({ source, topic: initial, autoFocus = false, compact = false }: { source: string; topic?: string; autoFocus?: boolean; compact?: boolean }) {
   const id = useId();
   const [topic, setTopic] = useState(initial ?? "");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -51,8 +51,9 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
           from_email: email,
           reply_to: email,
           company: "—",
+          source,
           subject,
-          message: [`From: ${email}`, `About: ${about}`, `Sent from: ${window.location.host}${window.location.pathname}`, "", note || "They did not write a message."].join("\n"),
+          message: [`From: ${email}`, `About: ${about}`, `Button: ${source}`, `Page: ${window.location.host}${window.location.pathname}`, "", note || "They did not write a message."].join("\n"),
         },
         { publicKey: PUBLIC_KEY },
       );
