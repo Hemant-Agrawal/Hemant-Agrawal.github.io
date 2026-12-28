@@ -209,19 +209,22 @@
     .rail li:hover + li > .rail-item > :first-child, .rail li:has(+ li:hover) > .rail-item > :first-child { transform: scale(1.14); }
     .rail-item:hover .rail-tip { opacity: 1; translate: 0 -50%; }
   }
-  /* Opens beside the contact icon. The left padding bridges the gap, so the pointer can cross it. */
+  .connect-row { display: flex; gap: 0.25rem; }
+  .connect-row a {
+    display: grid; place-items: center; align-content: center; gap: 0.3rem; width: 4.5rem; height: 3.75rem; border-radius: 16px;
+    font-size: 0.8rem; font-weight: 600; color: var(--color-soft); transition: color 160ms, background 160ms;
+  }
+  .connect-row a:is(:hover, :focus-visible) { color: var(--color-text); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+  /* The rail grows sideways out of the contact icon. It starts at the rail's own edge, so the pointer never leaves it. */
   .rail li { position: relative; }
   .rail li.rail-glow { position: absolute; }
-  .rail-menu { position: absolute; left: 100%; top: 50%; translate: 0 -50%; padding-left: 0.9rem; visibility: hidden; transition: visibility 0s 160ms; }
-  .rail-menu-card {
-    display: grid; min-width: 11rem; padding: 0.4rem; border-radius: 20px; border: 1px solid var(--color-line); background: var(--color-raised);
-    box-shadow: 0 24px 50px -24px light-dark(rgb(30 41 90 / 0.4), #000);
-    opacity: 0; transform: translateX(-10px) scale(0.94); transform-origin: 0 50%; transition: opacity 160ms, transform 260ms var(--ease-out-soft);
+  .rail-menu {
+    position: absolute; left: calc(100% + 0.375rem); top: 50%; translate: 0 -50%; padding: 0.375rem;
+    border: 1px solid var(--color-line); border-left: 0; border-radius: 0 24px 24px 0; background: var(--color-raised);
+    visibility: hidden; clip-path: inset(0 100% 0 0 round 0 24px 24px 0);
+    transition: clip-path 300ms var(--ease-out-soft), visibility 0s 300ms;
   }
-  .rail-menu a { display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; padding-inline: 0.9rem; border-radius: 14px; font-size: 0.95rem; font-weight: 600; color: var(--color-soft); transition: color 160ms, background 160ms; }
-  .rail-menu a:is(:hover, :focus-visible) { color: var(--color-text); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
-  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu { visibility: visible; transition-delay: 0s; }
-  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu > .rail-menu-card { opacity: 1; transform: none; }
+  .rail li:is(:hover, :has(:focus-visible)) > .rail-menu { visibility: visible; clip-path: inset(0 0 0 0 round 0 24px 24px 0); transition-delay: 0s; }
   .rail li:is(:hover, :has(:focus-visible)) > .rail-menu a { animation: rail-item-in 380ms var(--ease-out-soft) both; animation-delay: calc(var(--n) * 45ms); }
   @media (height < 26rem) { .rail-links { display: none; } }
 

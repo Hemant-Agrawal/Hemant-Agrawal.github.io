@@ -15,6 +15,7 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
   const [topic, setTopic] = useState(initial ?? "");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [sentTo, setSentTo] = useState("");
+  const [mailto, setMailto] = useState(`mailto:${PROFILE.email}`);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,6 +24,9 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
     const note = String(fd.get("note") ?? "").trim();
     // Hidden field that only bots fill in.
     if (fd.get("website")) return;
+    const subject = `Portfolio: ${topic || "wants to connect"}`;
+    // If sending fails, the email link opens with what they already wrote.
+    setMailto(`mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(note || "Hi Hemant, I would like to connect.")}`);
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
       console.error("EmailJS env vars missing");
       setStatus("error");
@@ -39,7 +43,7 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
           from_email: email,
           reply_to: email,
           company: "—",
-          subject: `Portfolio: ${topic || "wants to connect"}`,
+          subject,
           message: note || "No note added. They left their email so you can get in touch.",
         },
         { publicKey: PUBLIC_KEY },
@@ -88,7 +92,7 @@ export function QuickContact({ topic: initial, autoFocus = false, compact = fals
       <div role="status">
         {status === "error" && (
           <p className="mt-4 rounded-xl border border-[#ff7b8a]/60 bg-[#ff7b8a]/10 px-5 py-4">
-            That did not send. Try again, or email me at <a className="text-link" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>.
+            That did not send. Please email me instead, your message is already filled in: <a className="text-link" href={mailto}>{PROFILE.email}</a>.
           </p>
         )}
       </div>
