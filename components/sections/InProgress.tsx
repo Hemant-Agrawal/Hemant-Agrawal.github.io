@@ -30,7 +30,7 @@ export function InProgress({ as: Title = "h2" }: { as?: "h2" | "h4" }) {
                 ))}
               </ol>
               <div className="mt-auto pt-6">
-                <ContactButton topic="Build an AI agent" className="card-cta inline-flex min-h-11 items-center gap-2 font-semibold">Need an agent like this?<ArrowRight aria-hidden="true" className="size-4" /></ContactButton>
+                <ContactButton source={`In progress card (${b.title}) - Need an agent like this?`} topic="Build an AI agent" className="card-cta inline-flex min-h-11 items-center gap-2 font-semibold">Need an agent like this?<ArrowRight aria-hidden="true" className="size-4" /></ContactButton>
               </div>
             </Live>
           </li>

@@ -26,7 +26,7 @@ export function Hero() {
             I&apos;m Hemant Agrawal, SDE 3 and forward deployed engineer at KnackLabs. I sit with a team, find what slows it down and build what fixes it. <strong className="font-semibold text-text">{PROFILE.availability}.</strong>
           </p>
           <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.22)}>
-            <div className="w-full max-w-[30rem] lg:max-w-[25rem] xl:max-w-[30rem]"><QuickContact compact /></div>
+            <div className="w-full max-w-[30rem] lg:max-w-[25rem] xl:max-w-[30rem]"><QuickContact source="Top of home page - form" compact /></div>
             <AiButton />
           </div>
         </div>

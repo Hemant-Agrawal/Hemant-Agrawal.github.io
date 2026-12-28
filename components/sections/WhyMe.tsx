@@ -20,7 +20,7 @@ const AUDIENCES: Audience[] = [
       { icon: Eye, title: "You see it early", body: "I start with the people who do the work, then put a working version in your hands and improve it with you.", href: "/#fde", link: "How I work" },
       { icon: ShieldCheck, title: "People stay in charge", body: "I design agents to ask a person before anything risky, so you decide what goes out and what does not.", href: "/ai-lab", link: "How that works" },
     ],
-    actions: <><ContactButton topic="Automate a workflow">Tell me what slows you down</ContactButton><a className="btn btn-ghost" href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></>,
+    actions: <><ContactButton source="Why me, business tab - Tell me what slows you down" topic="Automate a workflow">Tell me what slows you down</ContactButton><a className="btn btn-ghost" href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></>,
   },
   {
     id: "hiring", tab: "I am hiring", icon: UserSearch,
@@ -30,7 +30,7 @@ const AUDIENCES: Audience[] = [
       { icon: UsersRound, title: "Leads as well as builds", body: "Owns modules from architecture to release, reviews design proposals and mentors junior engineers.", href: "/experience", link: "What I do now" },
       { icon: Blocks, title: "Ships AI for real clients", body: "Started the AI assistant now used in a travel company's back office. Before that, led the frontend of three B2B SaaS modules.", href: "/projects/travel-back-office-assistant", link: "See that project" },
     ],
-    actions: <><ContactButton topic="Hire me for a role">Talk about a role</ContactButton><a className="btn btn-ghost" href={withBase(PROFILE.resume)} target="_blank" rel="noopener noreferrer">View resume</a></>,
+    actions: <><ContactButton source="Why me, hiring tab - Talk about a role" topic="Hire me for a role">Talk about a role</ContactButton><a className="btn btn-ghost" href={withBase(PROFILE.resume)} target="_blank" rel="noopener noreferrer">View resume</a></>,
   },
   {
     id: "engineering", tab: "I lead engineering", icon: Code,
@@ -40,7 +40,7 @@ const AUDIENCES: Audience[] = [
       { icon: ShieldCheck, title: "Model output is never trusted blindly", body: "FinanceTracker asks the model for a fixed JSON shape and keeps every entry pending until a person approves it.", href: "/projects/finance-tracker", link: "FinanceTracker" },
       { icon: Gauge, title: "Built to be run, not only shown", body: "My own Claude gateway adds auth, logging, rate limits and retries, with Grafana watching the containers.", href: "/homelab", link: "The homelab" },
     ],
-    actions: <><ContactButton topic="Build an AI agent">Talk about your product</ContactButton><a className="btn btn-ghost" href={PROFILE.github} target="_blank" rel="noopener noreferrer">Read my code</a></>,
+    actions: <><ContactButton source="Why me, engineering tab - Talk about your product" topic="Build an AI agent">Talk about your product</ContactButton><a className="btn btn-ghost" href={PROFILE.github} target="_blank" rel="noopener noreferrer">Read my code</a></>,
   },
 ];
 
