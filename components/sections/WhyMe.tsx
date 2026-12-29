@@ -37,7 +37,7 @@ const AUDIENCES: Audience[] = [
     title: "AI work you can open and read",
     reasons: [
       { icon: Package, title: "An MCP server on npm", body: "One typed tool registry behind three entry points: a library, local stdio and stateless Streamable HTTP.", href: "/projects/whoami-mcp", link: "whoami-mcp" },
-      { icon: ShieldCheck, title: "Model output is never trusted blindly", body: "FinanceTracker asks the model for a fixed JSON shape and keeps every entry pending until a person approves it.", href: "/projects/finance-tracker", link: "FinanceTracker" },
+      { icon: ShieldCheck, title: "AI gets limits, not blind trust", body: "In RicheButler, an assistant sees only the spaces you choose. Deletions and changed amounts always wait for a person.", href: "/projects/riche-butler", link: "RicheButler" },
       { icon: Gauge, title: "Built to be run, not only shown", body: "My own Claude gateway adds auth, logging, rate limits and retries, with Grafana watching the containers.", href: "/homelab", link: "The homelab" },
     ],
     actions: <><ContactButton source="Why me, engineering tab - Talk about your product" topic="Build an AI agent">Talk about your product</ContactButton><a className="btn btn-ghost" href={PROFILE.github} target="_blank" rel="noopener noreferrer">Read my code</a></>,

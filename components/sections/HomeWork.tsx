@@ -12,7 +12,7 @@ const lead = find("travel-back-office-assistant");
 const PLAIN_FLOW = ["Staff ask in plain words", "Assistant works out the details", "It uses the back office tools", "The long form is filled in"].map((name) => ({ name, note: "" }));
 const SIDE = [
   { project: find("whatsapp-patient-onboarding"), result: "Built with n8n for Dt. Sweta Agrawal, a dietitian and my cousin. Answers land in one record, so nobody copies them by hand." },
-  { project: find("finance-tracker"), result: "You approve every entry before it counts. Live, with public source." },
+  { project: find("riche-butler"), result: "Claude can help with the records, and bigger changes wait for your approval. Open source, with full documentation." },
 ];
 const DEEPER = [
   { href: "/projects", label: "All projects" },
